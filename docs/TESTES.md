@@ -68,6 +68,32 @@ Para o mod, o CJK (16 MB) é o principal custo. A subset não pode sair só dos 
 - Exibição no jogo (nível 8). As fontes cobrem os caracteres, mas isso não mostra a forma correta da escrita. Não está confirmado se o Scaleform do Skyrim faz a ligação das letras do árabe ou o agrupamento das marcas do devanagari. O nível 8 decide isso. Ele precisa do Skyrim aberto e de uma pessoa acompanhando a tela, por isso não foi feito de forma autônoma.
 - Consumidor no jogo (nível 9). Nenhum mod instalado usa `TranslationCore.dll` ainda. O MAT e o PAT instalados usam o próprio motor.
 
+## Caminhos em disco (25/12)
+
+Mesmo modelo de árabe (en-ar) carregado por caminhos diferentes, com `tc_translate` sobre `golden/smoke_en.txt`. Saída igual à do caminho direto em todos os casos, código 0:
+
+- Pasta com acento e espaço (`Área Ação`), com o modelo por junção.
+- Junção simples.
+- Nome curto 8.3 (`MODELO~1`) apontando para pasta de nome longo.
+- Caminho relativo a partir de outra pasta.
+- Caminho longo, de 324 caracteres.
+- Caminho UNC `\\localhost\C$\...`.
+
+Limite: os casos usam junções, não cópias físicas com acento no nome do modelo. Não testados: volume sem letra, diferenças de maiúscula em pasta sensível a caixa, e o caso de duas chaves para a mesma pasta (\\localhost\C$ e C:) no cache.
+
+## Checklist do nível 8 (com o autor presente)
+
+Só com o Skyrim aberto e o autor no PC. O teste roda no perfil MmXJHs_Hg; nenhum outro perfil.
+
+1. Conferir o perfil ativo no Vortex antes de abrir o jogo. Não trocar perfil por linha de comando.
+2. Carregar o save correto: CONTINUAR ou o save rápido mais recente. Nunca o save antigo nem NOVO JOGO.
+3. Árabe primeiro: abrir o MCM com as linhas de `golden/input_en.txt` que têm `{}`, `%d` e `#`. Conferir se o menu mostra os caracteres, sem quadrado vazio.
+4. Conferir se as letras ligam corretamente (shaping). O Scaleform pode não ligar letras árabes; hoje isso não está confirmado.
+5. Registrar: print da tela, linhas do log do MAT e o `Papyrus.0.log` depois do teste.
+6. Só depois do árabe: urdu, marathi e chinês tradicional, um de cada vez.
+
+Resultado: o nível 8 fecha quando o árabe passa nos itens 3 a 5. Sem essa confirmação, o árabe não vai para publicação.
+
 ## Riscos e próximos passos, em ordem
 
 1. Nível 7 para as línguas novas: pedir ao autor só os textos reais na própria língua (a revisão da tradução continua aqui, sem falante nativo) e revisar antes da Etapa 3, para comparar as saídas X-en com uma referência revisada.

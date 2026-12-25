@@ -42,13 +42,16 @@ Este plano usa só as etapas abaixo. As fases F0 a F5 do DESIGN.md e as ondas 0 
 | Núcleo para as 11 línguas já publicadas | Não necessário. Os pacotes atuais continuam com o motor próprio até a migração (Etapa 4) |
 | DAT | Entra no núcleo, mas por último (Etapa 4), com backend de helper |
 | Repositório público | Sim |
+| Licença do código do núcleo | MPL 2.0, arquivo `LICENSE` (decidido pelo projeto, 25/12; mesma licença do motor Bergamot) |
+| Islandês | Entra na Etapa 4, depois do vietnamita. O registro de 25/12 diz Release, base-memory nos dois sentidos (en-is, is-en). Teste de qualidade antes de publicar (decidido pelo projeto, 25/12) |
+| DAT no Vortex | Não mexer no perfil de teste nem em `Data\SKSE\Plugins` agora. A DLL do DAT que sobrou ali é implantação do Vortex; o autor decide a limpeza pela interface (decidido pelo projeto, 25/12) |
+| Trava do motor (`apiMutex`) | Opção (b): lotes pequenos nos mods, tamanho medido na Etapa 2. Motor não muda agora (decidido pelo projeto, 25/12) |
 
 ## Decisões pendentes
 
 Cada etapa abaixo diz qual delas espera.
 
-1. Islandês entra? Antes, conferir se o modelo está no build do Firefox (o registro diz Release; uma comunidade diz que saiu).
-2. Licença do código do núcleo.
+Nenhuma pendência de decisão. O islandês foi decidido em 25/12 (tabela de decisões).
 
 ## Etapas
 
@@ -72,7 +75,7 @@ Consequência já decidida: o núcleo precisa de cache de modelos por par dentro
 
 Objetivo: o núcleo traduz as quatro línguas novas, sem mexer em mod publicado.
 
-Sem pendências de decisão, exceto a origem islandesa (pendência 1): a API é fixada nesta etapa.
+Sem pendências de decisão: a API é fixada nesta etapa.
 
 Feito:
 - DLL com motor e cache (API v1), 40 checagens; golden en-pt em 42 de 42.
@@ -90,7 +93,7 @@ O teste de compatibilidade do item 6 está coberto pelo golden en-pt (42 de 42).
 1. Extrair o motor do MCM para `native/`, como `TranslationCore.dll`. Ponto de partida: `translator/src/mcmat_translator.h` (API C já separada, sem SKSE e sem thread própria). A v1 tem só motor e cache: `Version`, `GetModel`, `ReleaseModel`, `Translate`, `Free`, `LoadedCount` e `Loaded`. Roteamento e store (`Route`, `Detect`, `Lookup`, `Queue`, e `Pipeline.cpp`, `Text.cpp`, `Store.cpp` do MCM) ficam para uma versão seguinte da API (DESIGN.md, seção 3). Decidir antes da Etapa 2 se algum mod precisa deles.
 2. Cache de modelos por par, com um handle por `GetModel` (campos `GetModel` e `ReleaseModel` da tabela de `TC_GetApi(1)`).
 3. Pares `ar`, `ur`, `mr`, `zh_hant`, nos dois sentidos, com o modelo `base-memory`. Manifesto por par (nome, tamanho, SHA-256 dos arquivos do modelo, licença).
-4. Pares da origem `X-en` para cada língua de origem que o FOMOD oferece. Para ler vietnamita, bengali, hindi, indonésio ou turco, os pares precisam estar na v1 e passar no teste. Se não estiverem, essas origens não aparecem no FOMOD da v1. Só a origem islandesa espera a pendência 1; sem ela, fica fora do FOMOD da v1.
+4. Pares da origem `X-en` para cada língua de origem que o FOMOD oferece. Para ler vietnamita, bengali, hindi, indonésio ou turco, os pares precisam estar na v1 e passar no teste. Se não estiverem, essas origens não aparecem no FOMOD da v1. O islandês fica fora do FOMOD da v1 e entra na Etapa 4 (decidido em 25/12).
 5. FOMOD de origens no pacote do núcleo: as origens da v1, todas marcadas, inglês travado (ver `docs/ANALISE-FOMOD-ORIGENS.md`).
 6. Testes: golden set para cada língua nova (feito como regressão); teste de compatibilidade (mesma fila, mesma saída); teste de carga com a DLL final (feito, ver `docs/TESTES.md`).
 7. Teste de exibição no jogo, antes da Etapa 3: árabe e urdu (escrita da direita para a esquerda, letras ligadas), marathi (letras combinadas) e chinês tradicional (fonte). Ainda não foi feito.
@@ -120,18 +123,18 @@ Objetivo: publicar árabe, urdu, marathi e chinês tradicional.
 2. Na página de cada mod, a versão leve aparece como "precisa do núcleo do seu idioma". O pacote antigo continua disponível.
 3. Publicação pela sessão Nexus, com ok do autor.
 
-Espera a pendência 2 (licença do código do núcleo) antes de publicar o zip.
+A licença do código do núcleo já está decidida (MPL 2.0, arquivo LICENSE). Não bloqueia mais o zip.
 
 Antes de publicar o zh_hant, revisar as traduções de chinês tradicional (RESULTADOS-ETAPA1.md, seção 4).
 
 ### Etapa 4 (Onda 3): línguas em desenvolvimento restantes e migração
 
 Sequência, uma língua de cada vez:
-1. Vietnamita (en-vi `base-memory`, vi-en `tiny`) e islandês (depois da pendência 1).
+1. Vietnamita (en-vi `base-memory`, vi-en `tiny`) e islandês (decidido em 25/12; teste de qualidade antes de publicar).
 2. Bengali, hindi, indonésio e turco (todos `tiny`). Antes de publicar, teste de qualidade de tradução.
 3. Migração das línguas já publicadas, uma de cada vez: núcleo, mod leve, testes, publicação. O pacote antigo fica disponível durante a migração.
 
-Espera a pendência 1 (islandês) para a primeira parte; o DAT entra aqui, com backend de helper.
+O islandês não espera mais nada (decidido em 25/12). O DAT entra aqui, com backend de helper.
 
 ### Etapa 5: página do núcleo, completa
 
@@ -155,7 +158,7 @@ Para o código do núcleo, a revisão também confere: thread do jogo ou thread 
 
 - Memória: os modelos não são compartilhados entre `LoadLibrary` do mesmo caminho. O ganho vem do cache por par dentro do núcleo (Etapa 1).
 - Modelos `tiny`: bengali, hindi, indonésio e turco têm qualidade menor. Precisam de teste de tradução antes de publicar.
-- Islandês: o registro e a comunidade divergem.
+- Islandês: decidido em 25/12 (tabela de decisões). O build do Firefox não foi conferido daqui; o teste de qualidade cobre isso antes de publicar.
 - Escrita no jogo: árabe, urdu, marathi e chinês tradicional nunca foram testados na tela do jogo.
-- Pacote maior para a primeira língua nova: ler as 19 origens faz o núcleo pesar cerca de 500 a 510 MB para baixar (estimativa; os 9 pares X-en já medidos somam 386,4 MB descompactados sem lex.bin, ver ROTEIRO-ONDAS.md). É a escolha do autor, mas precisa aparecer na página.
+- Pacote maior para a primeira língua nova: ler as 19 origens faz o núcleo pesar cerca de 510 MB para baixar (estimativa; os 9 pares X-en já medidos somam 386,4 MB descompactados sem lex.bin, ver ROTEIRO-ONDAS.md). É a escolha do autor, mas precisa aparecer na página.
 - Tamanho para quem já tem PT-BR: migrar PT-BR para ler as 10 línguas novas sobe o pacote de 281 para cerca de 470 a 490 MB (estimativa, ROTEIRO-ONDAS.md). A economia só aparece com dois ou mais mods instalados.

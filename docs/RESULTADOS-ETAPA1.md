@@ -167,7 +167,7 @@ Testes novos desta data (25/12, depois da rodada 16): cobertura de fontes para a
 
 ## 4. Pendências
 
-Esta seção lista pendências do código e dos testes já feitos. O que falta para fechar a Etapa 1 está em PLANO.md, Etapa 1 (Falta), e as decisões abertas (islandês e licença) estão em Decisões pendentes.
+Esta seção lista pendências do código e dos testes já feitos. O que falta para fechar a Etapa 1 está em PLANO.md, Etapa 1 (Falta), islandês e licença foram decididos em 25/12 (PLANO.md, tabela de decisões).
 
 ### 4.1. Trava do motor (decisão sua)
 
@@ -181,6 +181,8 @@ Opções:
 - c) carregar em um thread dedicado do núcleo. Só resolve se a carga não precisar do `apiMutex`, o que hoje não é o caso.
 
 Recomendação: (b) agora, com um teste de tempo antes de decidir (a).
+
+Decisão (25/12, tomada pelo projeto): (b). O motor não muda nesta etapa. Os mods (Etapa 2) pedem lotes pequenos, e o tamanho do lote sai de uma medida de tempo feita na Etapa 2. A opção (a) só volta se a medida mostrar espera inaceitável com lotes pequenos. Nenhuma medida de (a) foi feita.
 
 ### 4.2. Outras pendências
 

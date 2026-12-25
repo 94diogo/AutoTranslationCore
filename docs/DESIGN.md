@@ -48,7 +48,7 @@ Consequências:
   - `Lookup(texts, count, target, out)`: só responde do cache, nunca traduz.
   - `Queue(texts, count, origin)`: põe textos na fila do cache para traduzir no menu ou com o jogo pausado.
 - Estado: no máximo 3 pares no cache (regra atual do MCM 1.3). O cache só passa de 3 quando todos os pares estão em uso. `GetModel` devolve um handle por chamada, e `ReleaseModel` solta esse handle. Soltar de novo é ignorado e não tira a referência de outro mod. O par sai quando não tem handle nem `Translate` em andamento, e só se o cache passa do limite ou se o motor falhou (sai mesmo abaixo do limite). Entre os que podem sair, sai o que foi usado há mais tempo.
-- Trava: o núcleo carrega e descarrega fora da própria trava, mas o motor tem uma trava interna (`apiMutex`) que segura a tradução inteira. Um pedido de carga de outro par espera a tradução que estiver rodando. Medido: 7,7 s de espera com um lote de 600 frases; carga sozinha de um par, 109 ms. Ver RESULTADOS-ETAPA1.md, seção 4.
+- Trava: o núcleo carrega e descarrega fora da própria trava, mas o motor tem uma trava interna (`apiMutex`) que segura a tradução inteira. Um pedido de carga de outro par espera a tradução que estiver rodando. Medido: 7,7 s de espera com um lote de 600 frases; carga sozinha de um par, 109 ms. Ver RESULTADOS-ETAPA1.md, seção 4. Decisão de 25/12: lotes pequenos nos mods (opção b); o motor não muda agora.
 - Sem thread própria no núcleo. O mod chama o núcleo a partir do próprio worker. O núcleo só responde e não decide quando traduzir. Assim o horário (menu principal ou jogo pausado) continua sendo regra de cada mod, que sabe o estado do jogo.
 
 ## 4. Pares e modelos
@@ -104,7 +104,7 @@ Os pacotes já publicados seguem sem o núcleo, com motor próprio, até a migra
 4. Página no Nexus: sim, o núcleo ganha item próprio (decidido; detalhes na Etapa 5 do PLANO.md).
 5. Fase F0 é só medição e teste, sem mudar mod publicado: de acordo.
 
-Pendente no PLANO.md: licença do código do núcleo; islandês.
+Decisões de 25/12 no PLANO.md: islandês entra na Etapa 4; licença do código do núcleo é MPL 2.0. Nenhuma pendência de decisão restou.
 
 ## Notas
 

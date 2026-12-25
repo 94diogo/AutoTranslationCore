@@ -39,4 +39,4 @@ Onda 0: árabe (ar), urdu (ur), marathi (mr) e chinês tradicional (zh_hant). De
 
 ## Licença
 
-Os modelos vêm do projeto Firefox Translations (Mozilla), sob MPL 2.0. A licença do código deste repositório será definida antes da primeira versão publicada (decisão do autor).
+Os modelos vêm do projeto Firefox Translations (Mozilla), sob MPL 2.0. O código do núcleo deste repositório está sob MPL 2.0 (arquivo `LICENSE`), a mesma licença do motor Bergamot que ele usa. Decisão do projeto em 25/12; confirmar com o autor antes da primeira versão publicada.

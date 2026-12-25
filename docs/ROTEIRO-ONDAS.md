@@ -29,7 +29,7 @@ Divergências entre as páginas:
 - SMAT não tem lista de línguas em desenvolvimento.
 
 Ressalvas:
-- O registro Mozilla diz "Release" para islandês. Um comentário da comunidade diz que islandês saiu do build do Firefox. O arquivo do modelo existe, mas precisa ser conferido antes de prometer.
+- Islandês: decidido em 25/12, Etapa 4, depois do vietnamita. O registro de 25/12 diz "Release" (base-memory nos dois sentidos). Um comentário da comunidade diz que saiu do build do Firefox; não foi conferido daqui. O teste de qualidade vem antes de publicar.
 - Os modelos `tiny` são de qualidade menor que os `base-memory` que os mods usam hoje. Bengali, hindi, indonésio e turco precisam de teste de tradução antes de publicar.
 
 ## 2. O que a estratégia de ondas resolve
@@ -44,8 +44,8 @@ As duas primeiras linhas da tabela são medidas de PT-BR (ANALISE-IMPACTO.md). A
 | --- | --- | --- | --- |
 | MAT 1.7.0, PT-BR (medido) | 393,9 MB (disco) | 281,4 MB | referência, ANALISE-IMPACTO.md |
 | Núcleo PT-BR, união dos modelos dos quatro mods (medido) | 475,3 MB (disco) | 330,3 MB | ANALISE-IMPACTO.md, com lex.bin |
-| Núcleo de árabe: 9 origens atuais sem lex.bin (386,4 MB), pares en-ar e ar-en (66,6 MB), DLL (6,3 MB) | cerca de 459 MB (disco medido nas pastas) | cerca de 326 a 335 MB (estimativa) | medida parcial |
-| Núcleo de língua nova, lendo as 19 origens | cerca de 700 MB (estimativa) | cerca de 500 a 510 MB (estimativa) | faltam 6 pares; tamanhos do models.json |
+| Núcleo de árabe: 9 origens atuais sem lex.bin (386,4 MB), pares en-ar e ar-en (66,6 MB), DLL (6,3 MB) | cerca de 459 MB (disco medido nas pastas) | 336 MB (zip montado e medido, deflate nível 9; não é o zip do Nexus) | medido |
+| Núcleo de língua nova, lendo as 19 origens | cerca de 700 MB (estimativa) | cerca de 510 MB (estimativa, com a razão medida de 0,733) | faltam 6 pares; tamanhos do models.json |
 
 O par ar-en entra no núcleo de árabe porque o PAT lê texto já escrito na língua de destino (o zip PT-BR do PAT já traz pt-en). A regra de origem igual ao destino vale para MAT, SMAT e DAT (ANALISE-FOMOD-ORIGENS.md, ponto 3).
 
@@ -53,7 +53,7 @@ As estimativas não foram medidas em zip; antes de fechar o tamanho, medir o zip
 
 Consequências:
 
-1. A primeira língua nova pesa cerca de 326 a 335 MB para baixar, com as origens atuais (estimativa). Um pacote PT-BR de hoje pesa 281 a 327 MB.
+1. A primeira língua nova pesa 336 MB para baixar, com as origens atuais (zip montado e medido). Um pacote PT-BR de hoje pesa 281 a 327 MB.
 2. Migrar PT-BR não reduz nada enquanto a regra valer. Ao adicionar as 10 línguas novas como fontes, o PT-BR sobe de 281 para cerca de 470 a 490 MB (estimativa). A economia só aparece com dois ou mais mods (ANALISE-IMPACTO.md, seção 3).
 3. Os pacotes antigos não leem idiomas novos. São 11 arquivos fechados. Para ler árabe, um mod precisa da versão nova que aceita o núcleo. Sem isso, texto em árabe em um MCM de PT-BR fica sem tradução.
 
@@ -71,7 +71,7 @@ Consequências:
 - Na página, a versão nova aparece como "versão leve, precisa do núcleo do seu idioma". Quem já tem o pacote antigo pode continuar com ele.
 
 **Onda 2: primeira língua nova publicada.**
-- Ordem sugerida, pela qualidade do modelo: árabe, urdu, marathi e chinês tradicional (todos `base-memory` nos dois sentidos). Depois vietnamita e islandês (depois de conferir o build). Por último bengali, hindi, indonésio e turco, depois de teste de qualidade.
+- Ordem sugerida, pela qualidade do modelo: árabe, urdu, marathi e chinês tradicional (todos `base-memory` nos dois sentidos). Depois vietnamita e islandês. Por último bengali, hindi, indonésio e turco, depois de teste de qualidade.
 - Por língua: um núcleo (zip) e os 4 mods leves já publicados. Na página do Nexus, 4 arquivos de mod para todos os idiomas novos, mais 1 núcleo por idioma.
 
 **Onda 3 em diante: migrar as línguas atuais, uma de cada vez.**
@@ -82,12 +82,12 @@ Consequências:
 
 Decididos (PLANO.md, tabela de decisões):
 
-- Política de fontes: ler as 19 línguas (cerca de 500 a 510 MB para baixar, estimativa).
+- Política de fontes: ler as 19 línguas (cerca de 510 MB para baixar, estimativa).
 - Primeiras línguas: árabe, urdu, marathi e chinês tradicional.
 - Polonês: só destino, PAT 1.2.0 já publicado com ele.
 - Transição: pacotes publicados ficam no ar até cada língua ser migrada.
 
 Ainda aberto:
 
-- Islandês: conferir o build do Firefox antes de incluir.
-- Licença do código do núcleo (PLANO.md, pendência 2): trava a Etapa 3, que é a Onda 2 deste roteiro.
+- Islandês: decidido em 25/12 (Etapa 4). Antes de publicar a língua, teste de qualidade e conferência do build do Firefox.
+- Licença do código do núcleo: decidida em 25/12 (MPL 2.0, arquivo LICENSE). Não trava mais a Etapa 3.
