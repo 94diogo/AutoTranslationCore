@@ -1,0 +1,8 @@
+Iron Sword
+Restores 25 health when consumed.
+You have been poisoned.
+Dragonborn
+Hold the line until the guards arrive.
+General
+Enabled
+Apply

@@ -1,0 +1,42 @@
+Enable
+Disabled
+The General
+Debug
+The layout
+Enable Follower Looting
+Show the notification
+The maximum number of followers
+After the battle, the followers will pick up the arrow. A save reload is required.
+Press this key to open the Follower menu.
+By default: {0} Second
+Opportunity: {1%%
+Gold found:% d
+< font color = '#ff0000' > Warning: < / font > This cannot be undoned.
+This option is not available.\ n Install the required mod first.
+Endurance
+The magic
+The Dragonborn
+Lydia will carry your burdens.
+Only Whiterun and other major cities operate.
+Nether's Follower Framework
+Unaquip armor
+Separate all shells before group use?\\ n Default: {}
+Disables the status of 3D items.\\ n Default: {}
+This control requires keyboard mapping.
+Deactivate the color of the sign
+Disable status
+This key is already:\\ n {}\ n\ n Are you sure you want to move on?
+Hide the results by keeping it longer. 0.\\ n Default to all show: {}
+Show Help button
+Control of the accessories
+The number of items required to start a certificate list, or 0.\ n to disable it. < / > Default: {}
+Looting followers
+The Bestie of Dragonborn
+S. L. O. P. Follower Plan
+The strategy of the follower
+Follower fodder
+Walk with me.
+Dynamic Followers Banter
+Edgestar O Follower Robbery
+The Way of the Partners
+O Follower Auto Equip Kuida D'S

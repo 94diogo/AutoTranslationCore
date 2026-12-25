@@ -1,0 +1,42 @@
+Enabled
+Persons with disabilities
+Generally
+Detected
+Setting up
+Enable Tracker Robbery
+Shows a notification
+Most followers
+The tracker will pick up the arrow after the battle. Storage is required to be reloaded.
+Press this key to open the tracker menu.
+Pre-default: {0} Seconds
+Chances: {1}%
+Find the gold: %d
+<font color='#ff0000'>Warning: </font> Unrecoverable.
+This option is not available.\nPlease install the required module first.
+Stamina
+Magic card
+At the beginning of the dragon
+Lydia will carry your burden.
+Only work in Whiteland and other major cities.
+Nesser's Follower Structure
+Unequipped armor
+Before using the group, unify all armor?\\nDefault: {}
+Disable the positioning of 3D projects.\\nDefault: {}
+This control requires a keyboard mapping.
+Disable icon color
+Disable positioning
+This key has been mapped to:\\\n{\\n\n\n\n)Are you sure you want to continue?
+Hide the remaining time above this effect. 0 to show all.\\nDefault: {}
+Show button description
+Tracker equipment control
+The number of items required to trigger the quantity menu, or 0 to disable.\\nDefault: {}
+Tracking the loot
+The Dragon's Favourite
+SLOP tracker architecture
+Follower strategy
+Trackers Forage
+Come with me.
+Dynamic Trackers Banter
+Ajustar o Fellower
+Path of the companion
+Trackers are automatically equipped with cuida disso

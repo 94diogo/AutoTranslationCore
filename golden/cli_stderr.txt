@@ -1,0 +1,4 @@
+mcmat_translator 1.0.1 (bergamot v0.6.0, mozilla/translations 69c16b7, x86-64-v2)
+loaded C:\Users\MEU COMPUTADOR\AppData\Local\Temp\claude\s\815261483251\scratchpad\onda0\engine\models\en-pt (no shortlist) in 0.125 s (working set 95 MB)
+model 1: 42 texts, 178 words, 1169 bytes in 0.617 s (process CPU time 0.609 s)  ->  68.0 texts/s, 288.4 words/s  (peak working set 177 MB)
+unloaded; working set now 10 MB

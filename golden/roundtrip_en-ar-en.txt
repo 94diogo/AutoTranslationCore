@@ -1,0 +1,42 @@
+Empowering
+Disabled
+Year
+Correcting errors
+Settings
+Enabling the looting of followers
+Show notifications
+Maximum followers
+Followers will pick up arrows after the fight requires reloading the save.
+Press this key to open the follower list.
+Default: {0} seconds
+Opportunity: {1}%
+Find Gold: %d
+<font color='#ff000'>WARNING: </font>This can't be undone.
+This option is not available.\Install the required modification first.
+Endurance
+Magicka
+Dragonborn
+Lydia, you'll carry your burdens.
+It only works in Waitron and other major cities.
+Nether Followers Framework
+Unequipped armor
+Preparing all shields before using the kit?\nDefault: {}
+Disable the location of the three-dimensional element.\nDefault: {}
+This control requires a keyboard mapping.
+Disable the color icon
+Disable Positioning
+This key has already been set to: Are you sure you want to continue?
+Hiding traces with the remaining time is higher than this. 0 To show all.\nLag: {}
+View Help Button
+Monitoring of the processing of followers
+The number of items required to run the quantity list, or 0 to disable it. \ \ nDefault: {}
+Looting the Follower
+Bestia Dragonborn
+SLOP Follower Framework
+Follow-up tactics
+Feed followers
+Walk with me
+Dynamic Follower Joking
+Ajustar or the stolen follower
+Pathways of Companions
+O Follower Cars Processing Cuida Disso

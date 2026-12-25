@@ -1,0 +1,42 @@
+activate
+Disabled
+The General
+Debug
+Settings
+Enable follower looting
+Show notifications
+More and more followers
+Followers will pick up the arrow after the fight; need to be saved to reload.
+Press this key to open the Follower menu.
+Default: {0} seconds
+Opportunity: {1}%
+Got gold:% d
+< font color = '#ff000' > Warning: < / font > It cannot be undone.
+This option is not available.\ n Install the required mode first.
+Perseverance
+Magica
+Dragon Born
+Lydia will carry your burdens.
+Only operates in Vitron and other major cities.
+The Follower Framework of the Nether
+Passive armor
+Disable all coaches before group use?\\ nDefault: {}
+Disables the positioning of the 3D item.\\ n Default: {}
+This control requires keyboard mapping.
+Disable icon colors
+Disable positioning
+This key is already mapped:\ n {}\ n\ nAre you sure you want to continue?
+Hide effects with more remaining time. 0\\ n Default: {} to show everything.
+Show the help of the button
+Follower Ecop Control
+The number of items needed to trigger the quantity menu, or 0 to disable it.
+Return of followers
+The best film of the dragon bourne
+SLOP follower framework
+The Strategies of the Followers
+Follower's fodder
+walk with me
+Dynamic Follower Banter
+Ajstar and Follower Loot
+The path of the partner
+O follower auto acup kyoda dysso

@@ -1,0 +1,19 @@
+# Modelos e pacotes gerados: grandes demais para o Git
+models/
+releases/
+*.zip
+*.bin
+*.dll
+*.exe
+*.so
+
+# Saídas de build e de teste
+build/
+out/
+*.log
+
+# Arquivos do Windows
+Thumbs.db
+desktop.ini
+# Fontes de teste (OFL, baixadas de github.com/google/fonts e notofonts/noto-cjk; ver docs/TESTES.md)
+tests-fontes/
