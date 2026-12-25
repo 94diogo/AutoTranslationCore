@@ -109,6 +109,54 @@ Só com o Skyrim aberto e o autor no PC. O teste roda no perfil MmXJHs_Hg; nenhu
 
 Resultado: o nível 8 fecha quando o árabe passa nos itens 3 a 5. Sem essa confirmação, o árabe não vai para publicação.
 
+### Resultado do nível 8 em 25/12 (teste parcial, só exibição de livro)
+
+Feito com o autor no PC, no perfil MmXJHs_Hg (conferido no `vortex.log` antes do lançamento). O MCM não foi usado: o núcleo ainda não está ligado a nenhum mod. O teste foi com um livro do jogo base.
+
+- Fonte: a base é o `fonts_en.swf` vanilla (extraído de `Skyrim - Interface.bsa`; o `fonts_futura.swf` citado na receita de 19/12 não existe mais em disco). Dentro dele, o chid 13 `SkyrimBooks_Gaelic` recebeu os glifos árabes do Noto Naskh Arabic (1,1 KB a mais no SWF, de 508.218 para 515.840 bytes). Salvo com Save as no scratchpad.
+- Config: uma linha `fontlib` no topo do `fontconfig.txt`, o resto igual ao backup (hash `20fc7369…`). Chaves não trocadas.
+- Texto: JSON do DSD em `SKSE\Plugins\DynamicStringDistributor\Skyrim.esm\` para o livro `0001ACEF|Skyrim.esm` (BOOK DESC), com três linhas árabes de `golden/output_en-ar.txt`.
+- Save: CONTINUAR (a pergunta do jogo era "Continue from your last saved game?"). Não saí com save. Saí com `qqq`.
+- Vista: o livro mostrou o texto árabe, sem quadrados. O texto original do livro não apareceu, então o DSD foi aplicado. A conexão entre as letras não foi confirmada por um falante nem por comparação com o texto de referência. Continua no item 4 do checklist.
+- Desfeito: `fontconfig.txt` restaurado do backup, `Interface\CoreTeste` e o JSON de teste removidos. O FFDec foi fechado.
+
+O que falta para o nível 8 fechar: confirmar a ligação das letras (item 4), e o teste pelo MCM com a linha de `golden/input_en.txt` que tem `{}`, `%d` e `#` (item 3).
+
+### Ligação das letras, árabe, em 25/12 (item 4)
+
+Referência: as três linhas do livro, do JSON de teste, desenhadas com HarfBuzz (`uharfbuzz`) sobre o Noto Naskh Arabic. Script: `scratchpad\ref_arabe.py`. Resultado: تمكين / المعوقين / عام, com as letras ligadas.
+
+No jogo (perfil MmXJHs_Hg, mesmo método do nível 8):
+- Texto normal: as três linhas aparecem com as letras ligadas, nas posições de ligação esperadas.
+- Controle: o mesmo texto com U+200C (não-ligação) entre todas as letras. As letras saem separadas, com um quadrado no lugar do U+200C, porque a fonte embutida não tem esse glifo. O controle mostra que o jogo faz a ligação quando o texto permite.
+
+Limite: a fonte do livro tem uns 11 px na tela. A conferência foi a olho, sem comparação pixel a pixel com a referência. Um falante nativo não leu a tela. O item 4 fica confirmado para o árabe no nível de "a ligação acontece"; a forma exata de cada letra não foi conferida.
+
+Restaurado: `fontconfig.txt` (hash `20fc7369…`), `Interface\CoreTeste` e o JSON de teste removidos, jogo fechado com `qqq` sem salvar.
+
+### MCM, item 3: não feito
+
+Nenhum mod chama o núcleo (busca em `Mods\`, sem resultado fora do próprio `AutoTranslationCore`). O MCM usa a DLL própria `mcmat_translator.dll`. O teste pelo MCM depende de ligar o MCM ao núcleo, e isso ainda não foi feito. Fica para a Etapa 2.
+
+### Resultado do nível 8 em 25/12 para urdu, marathi e chinês tradicional (teste parcial, só exibição de livro)
+
+Mesmo método do árabe: perfil MmXJHs_Hg conferido no `vortex.log` antes de lançar, CONTINUAR com o save mais recente, console `player.additem 0001ACEF 1`, livro lido no jogo, saída com `qqq` sem salvar. Um idioma de cada vez; ao fim de cada um, `fontconfig.txt` voltou ao backup (hash `20fc7369…`) e os arquivos de teste saíram do jogo.
+
+Base em todos: `fonts_en.swf` vanilla, chid 13 `SkyrimBooks_Gaelic`. Cada idioma recebeu só os glifos que aparecem no texto do livro, do TTF de `tests-fontes\`. Textos: as três primeiras linhas de `golden/output_en-{ur,mr,zh_hant}.txt`, no JSON do DSD para `0001ACEF|Skyrim.esm`.
+
+| Idioma | Fonte embutida | Caracteres embutidos | Resultado no jogo |
+|---|---|---|---|
+| Urdu (ur) | NotoNaskhArabic.ttf | 14 | Três linhas em escrita arábica, sem quadrado. Letras ligadas na tela. |
+| Marathi (mr) | NotoSansDevanagari.ttf | 15 | Três linhas em devanágari, com as sílabas compostas corretas, sem quadrado. |
+| Chinês tradicional (zh_hant) | NotoSansCJKtc-Regular.otf | 9 | Três linhas: 啟用 / 身心障礙者 / 一般, sem quadrado. |
+
+Limites do que foi visto:
+- A conferência foi a olho, na tela. Não houve comparação com `golden/output_*.txt` caractere por caractere.
+- O MCM não foi testado (item 3 do checklist), nos três idiomas.
+- A ligação das letras do urdu, que é igual à do árabe, fica com o mesmo item 4 em aberto. A tela mostrou as letras ligadas, mas o Scaleform não foi comparado com um texto de referência.
+- Nenhum falante nativo leu a tela. A revisão da tradução segue sem falante nativo.
+- Os caracteres foram embutidos na lista do livro. Um texto maior pode precisar de glifos extras; o teste não cobre isso.
+
 ## Riscos e próximos passos, em ordem
 
 1. Nível 7 para as línguas novas: pedir ao autor só os textos reais na própria língua (a revisão da tradução continua aqui, sem falante nativo) e revisar antes da Etapa 3, para comparar as saídas X-en com uma referência revisada.
