@@ -4,7 +4,7 @@ Análise de 25/12/2026. Complementa o [DESIGN.md](DESIGN.md). Nada foi alterado 
 
 Nota (25/12): as perguntas da seção 8 já foram decididas no [PLANO.md](PLANO.md) (tabela de decisões) e no DESIGN.md (seção 10). Onde este arquivo discordar do PLANO.md ou do ROTEIRO-ONDAS.md, vale o PLANO.md.
 
-Todos os números são de zips e arquivos medidos em 25/12/2026, para o idioma português (PT-BR). MB é decimal (1 MB = 1.000.000 bytes), o mesmo do Nexus. Os outros idiomas seguem o mesmo padrão, mas não foram medidos. "Baixar" é o tamanho do arquivo do Nexus. "Disco" é o tamanho descompactado.
+Todos os números são de zips e arquivos medidos em 25/12/2026, para o idioma português (PT-BR). MB aqui é decimal (1 MB = 1.000.000 bytes). O Nexus mostra MiB (2^20) com o rótulo "MB": o zip PT-BR do PAT em `upload-pl`, com 320.935.064 bytes, aparece como 306,1 MB na página. Para comparar com o Nexus, converta: MB decimal × 0,9537 = MiB mostrado. Os outros idiomas seguem o mesmo padrão, mas não foram medidos. "Baixar" é o tamanho do arquivo do Nexus. "Disco" é o tamanho descompactado.
 
 ## 1. Fontes das medidas
 
@@ -12,12 +12,12 @@ Todos os números são de zips e arquivos medidos em 25/12/2026, para o idioma p
 | --- | --- | --- | --- |
 | MAT 1.7.0 | `MCMAutoTranslator/dist/MCM Auto Translator 1.7.0 - Portugues BR.zip` | 281,4 MB | 393,9 MB |
 | SMAT 0.2.0 | `releases/0.2.0/upload/SKSE Menu Auto Translator 0.2.0 - Portugues BR.zip` | 282,1 MB | 394,7 MB |
-| PAT 1.2.0 | `releases/1.2.0/upload-nova/Plugin Auto Translator 1.2.0 - Portugues BR.zip` | 326,8 MB | 468,4 MB |
+| PAT 1.2.0 | `releases/1.2.0/upload-pl/Plugin Auto Translator 1.2.0 - Portugues BR.zip` | 320,9 MB | 469,4 MB |
 | DAT 1.0.2 | `releases/1.0.2/upload/Dialogue Auto Translator 1.0.2 - Portuguese (Brazil).zip` | 317,6 MB | 503,9 MB |
 
 Observação: a pasta `releases/1.8.1/upload` do MAT tem só o zip polonês. O PT-BR medido é o da 1.7.0. Se a 1.8.1 mudou o PT-BR, os números precisam ser refeitos antes de publicar.
 
-Observação sobre o PAT: o PT-BR medido está em `upload-nova` (326,8 MB, de 22/12). Em `upload-pl` há um PT-BR de 24/12 com 320,9 MB, que não foi conferido na página do Nexus. Se for ele o que está no ar, o acréscimo para quem só tem o PAT muda de 4 MB para cerca de 10 MB, e os totais mudam.
+Observação sobre o PAT: confirmado em 25/12 na página ao vivo do Nexus (mod 203849, aba de arquivos). O PT-BR publicado é o de `upload-pl` (24/12). O `upload-nova` (22/12, 326,8 MB decimais) não está mais na página principal; ficou em "Old files" como 311,7 MiB.
 
 Divisão de cada zip (medida):
 
@@ -47,7 +47,7 @@ Valores para PT-BR, em MB (decimal). "Core" é um pacote por idioma com os model
 | Só DAT | 317,6 | 503,9 | 347,7 (core 330,3 + DAT 17,4) | 538,1 (core 475,3 + DAT 62,8) |
 | Só MAT | 281,4 | 393,9 | 330,9 (core 330,3 + MAT 0,6) | 476,5 (core 475,3 + MAT 1,2) |
 | Só SMAT | 282,1 | 394,7 | 330,8 (core + SMAT 0,5) | 476,4 (core + SMAT 1,1) |
-| Só PAT | 326,8 | 468,4 | 330,7 (core + PAT 0,4) | 476,1 (core + PAT 0,8) |
+| Só PAT | 320,9 | 469,4 | 330,7 (core + PAT 0,4) | 476,1 (core + PAT 0,8) |
 | MAT + SMAT | 563,5 | 788,6 | 331,4 | 477,6 |
 | DAT + MAT | 599,0 | 897,8 | 348,3 | 539,3 |
 | Os quatro | 1.207,9 | 1.760,9 | 349,2 | 541,2 |
@@ -84,7 +84,7 @@ Um jeito de não penalizar quem tem um mod só: o core ser dividido por "conjunt
 
 - MAT (um zip por idioma, 11 no total): `SKSE/Plugins/MCMAutoTranslator.dll`, `SKSE/Plugins/MCMAutoTranslator/mcmat_translator.dll`, `MCMAutoTranslator.ini` (padrão e as variantes em `Options/`), `corrections.txt`, fomod (`ModuleConfig.xml`, `capa.jpg`), `models/` com 9 pares (10 no polonês), licenças. O polonês 1.8.1 leva também `Interface/fontconfig.txt`. O Web UI é um zip separado.
 - SMAT (um zip por idioma, 11 no total): DLL do plugin, `smat_translator.dll`, `models/lid.176.ftz` (detecção de polonês), INI, `corrections.txt` (no polonês, `corrections_pl.txt`), `licenses/`. Na 0.2.0 o zip polonês também escreve `Fonts:EnablePolish` no INI do framework do SMAT.
-- PAT (um zip por idioma, 10 no upload-nova; 11 com o polonês): DLL do plugin, `mcmat_translator.dll` (cópia do MAT), `PluginAutoTranslator.ini`, `models/` com os pares do PAT, `Data\Interface\fontconfig.txt` e a fonte do livro CJK (`fonte-livro-cjk-1.0.0`) nos pacotes chinês, japonês, coreano e russo; o polonês leva só o `fontconfig.txt`; licenças, `LEIA-ME.txt`. No upload-pl, `models/lid.176.ftz` está nos 11 zips. Os arquivos `descricao-arquivo-*.txt` são do Nexus, não do zip.
+- PAT (um zip por idioma, 11 no total, com o polonês; pasta `upload-pl`, a que está no ar): DLL do plugin, `mcmat_translator.dll` (cópia do MAT), `PluginAutoTranslator.ini`, `models/` com os pares do PAT, `Data\Interface\fontconfig.txt` e a fonte do livro CJK (`fonte-livro-cjk-1.0.0`) nos pacotes chinês, japonês, coreano e russo; o polonês leva só o `fontconfig.txt`; licenças, `LEIA-ME.txt`. No upload-pl, `models/lid.176.ftz` está nos 11 zips. Os arquivos `descricao-arquivo-*.txt` são do Nexus, não do zip.
 - DAT (um zip por idioma, 11 no total): `DialogueAutoTranslator.dll`, `dat_translator.exe`, `libopenblas.dll`, `models/` com 9 pares (10 no polonês), `LEIA-ME.txt` (gerado por `build_zips.py`), licenças. Nos pacotes russo, japonês, coreano e chinês, `LEIA-ME-FONTE` e a edição manual do `fontconfig.txt`.
 
 ### 5.2. Arquivos com o motor separado (cenário "core + mods")
@@ -116,7 +116,7 @@ Mudanças em cada página (a lista vale para os quatro):
 5. Changelog: a versão em que o mod passou a depender do núcleo entra como mudança grande, com o aviso de que a versão anterior continua funcionando (Etapa 2 do PLANO.md, item 4).
 6. Descrição de arquivo: `descricao-arquivo-*.txt` (PAT) e o `LEIA-ME.txt` (DAT) precisam mudar para o novo fluxo. Regra da memória: descrição de arquivo sai no idioma do pacote, e a API não muda isso, então é pelo navegador.
 7. Seção "Other mods I made": os quatro mods e o núcleo listados em todas as páginas (regra de 17/12).
-8. Quantidade de arquivos no Nexus: hoje cada mod tem um arquivo por idioma: MAT 11 (10 na 1.7.0 e o polonês na 1.8.1), SMAT 11, PAT 10 na pasta upload-nova (a pasta upload-pl tem 11; conferir qual vai ao ar), DAT 11, mais o Web UI do MAT. Com o núcleo por idioma e mods sem idioma: 11 do núcleo mais 4 mods = 15. Esse é o ganho mais visível na página, mas só se o mod deixar de ser um arquivo por idioma (ver seção 6, opção 2).
+8. Quantidade de arquivos no Nexus: hoje cada mod tem um arquivo por idioma: MAT 11 (10 na 1.7.0 e o polonês na 1.8.1), SMAT 11, PAT 11 (pasta upload-pl, a que está no ar), DAT 11, mais o Web UI do MAT. Com o núcleo por idioma e mods sem idioma: 11 do núcleo mais 4 mods = 15. Esse é o ganho mais visível na página, mas só se o mod deixar de ser um arquivo por idioma (ver seção 6, opção 2).
 
 ## 6. Possibilidades de desenho
 
@@ -124,7 +124,7 @@ Cada opção tem custo para quem baixa e para quem mantém.
 
 **Opção A: núcleo obrigatório, um zip por idioma, mods sem idioma.**
 - Jogador: baixa 1 núcleo + os mods que quer. Mais simples.
-- Download: de 330,7 a 347,7 MB com um mod (+4 a +50 MB em relação a hoje), 349,2 MB com os quatro.
+- Download: de 330,7 a 347,7 MB com um mod (+10 a +50 MB em relação a hoje), 349,2 MB com os quatro.
 - Página: 15 arquivos no total.
 - Risco: os mods dependem do núcleo; atualização obriga a acompanhar a versão.
 
