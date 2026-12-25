@@ -67,6 +67,19 @@ Para o mod, o CJK (16 MB) é o principal custo. A subset não pode sair só dos 
 - Qualidade de tradução (nível 7). Não há texto real de urdu, marathi nem chinês tradicional para comparar. A revisão de chinês tradicional ("Dragonborn" saiu "龍之初") está na Etapa 3 do PLANO.md.
 - Exibição no jogo (nível 8). As fontes cobrem os caracteres, mas isso não mostra a forma correta da escrita. Não está confirmado se o Scaleform do Skyrim faz a ligação das letras do árabe ou o agrupamento das marcas do devanagari. O nível 8 decide isso. Ele precisa do Skyrim aberto e de uma pessoa acompanhando a tela, por isso não foi feito de forma autônoma.
 - Consumidor no jogo (nível 9). Nenhum mod instalado usa `TranslationCore.dll` ainda. O MAT e o PAT instalados usam o próprio motor.
+- Entrada que não é UTF-8 (25/12): o núcleo não valida o texto de entrada. Com UTF-16 de verdade, o `tc_translate` perde o texto no primeiro byte nulo (ele passa a linha como `const char*`) e devolve quase nada, com código 0. Quem chama (o mod) precisa ler o arquivo como UTF-8 e tratar o texto antes.
+- Par com idioma errado (25/12): `ar-en` recebe o golden em inglês e devolve 38 de 42 linhas idênticas ao original, com pequenas alterações (por exemplo a cor `#ff0000` vira `#ff000`). Sem erro. O núcleo não detecta o idioma; isso é do detector de cada mod.
+- Código de falha do CLI (25/12): `tc_translate` devolve 1 em falha de carga, entrada que não abre, API indisponível e falha de tradução. Pasta inexistente ou caminho inválido também dá 1. A API devolve 2 para arquivo ausente e falha do motor (`TranslationCore.cpp`, linhas 245 e 254), 1 para caminho inválido e 3 para modelo com falha ainda em uso. É esse código que vale para o mod.
+
+## Rodada de 25/12 (bateria completa)
+
+- Build limpo em pasta nova (`cmake` com `env.cmd` do MCM): 248 de 248 passos, sem erro, com avisos de compilador (C4319 e D9025). DLL de 6.308.864 bytes, igual em tamanho à medida antes; o hash difere do build anterior, então o tamanho é a única igualdade confirmada. O build regravou `translator/extern/.../git_revision.h` no MCM. É arquivo ignorado pelo Git; nenhum arquivo versionado mudou.
+- `test_core`: 40 de 40 em cinco rodadas seguidas (sem falha intermitente), saída 0.
+- Golden das quatro línguas novas: 4 iguais, saída 0. Saída do motor igual nas duas execuções (determinismo).
+- Ida e volta: exato 10, 8, 5 e 2; sem caixa 11, 13, 7 e 3. Mesmos números da rodada anterior.
+- Cobertura de fontes: Noto cobre as saídas de ar, ur, mr e zh_hant. Arial falha em marathi (faltam 52) e chinês tradicional (faltam 170), como esperado; msyh.ttc cobre o chinês tradicional.
+- Entradas ruins no CLI: sem argumentos (2), pasta inexistente (1), modelo truncado (1), entrada inexistente (1), entrada vazia (0, sem saída), linha única (0). Nenhum dos seis casos derrubou o `tc_translate`. Isso não vale para entrada ruim em geral.
+- Limites encontrados e anotados em "O que não está coberto": UTF-16, par com idioma errado, código do CLI.
 
 ## Caminhos em disco (25/12)
 
