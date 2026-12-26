@@ -1,2 +1,2 @@
 # Saídas de referência do golden: sem conversão de fim de linha, para o hash do MANIFESTO bater em qualquer clone.
-golden/* -text
+golden/** -text

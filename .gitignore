@@ -17,3 +17,4 @@ Thumbs.db
 desktop.ini
 # Fontes de teste (OFL, baixadas de github.com/google/fonts e notofonts/noto-cjk; ver docs/TESTES.md)
 tests-fontes/
+__pycache__/

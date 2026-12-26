@@ -147,6 +147,11 @@ bool readFile(const char* utf8Path, size_t alignment, size_t maxBytes, mb::Align
     why = "cannot open file (Windows error " + std::to_string(GetLastError()) + ")";
     return false;
   }
+  // Fecha o handle mesmo se houver exceção (bad_alloc na leitura): sem isso o arquivo ficaria aberto até o fim do jogo.
+  struct HandleCloser {
+    HANDLE h;
+    ~HandleCloser() { CloseHandle(h); }
+  } closer{h};
   LARGE_INTEGER size{};
   bool ok = false;
   if(!GetFileSizeEx(h, &size)) {
@@ -171,8 +176,54 @@ bool readFile(const char* utf8Path, size_t alignment, size_t maxBytes, mb::Align
     if(ok)
       out = std::move(mem);
   }
-  CloseHandle(h);
   return ok;
+}
+
+// Percorre a tabela de cabeçalhos antes de validateBinaryModel, com cada soma limitada ao tamanho do arquivo.
+// O validador do bergamot soma nomes, formas e dados sem conferir estouro; com cabeçalho alterado a soma
+// pode voltar a valer pouco e o ponteiro sai do buffer.
+// Esta conta segue o mesmo caminho do validador (16 bytes iniciais, cabeçalhos de 32, nomes e formas,
+// 8 bytes de alinhamento, dados) e recusa qualquer valor que não caiba.
+// NÃO confere: a forma de cada tensor contra o dataLength, o campo type, o alinhamento dos dados e se o nome termina em NUL. Isso é limite conhecido (ver docs/TESTES.md).
+bool headersFit(const mb::AlignedMemory& model) {
+  const unsigned char* base = (const unsigned char*)model.begin();
+  const uint64_t size = (uint64_t)model.size();
+  if(size < 24)
+    return false;
+  uint64_t numHeaders;
+  std::memcpy(&numHeaders, base + 8, 8);
+  if(numHeaders > (size - 16) / 32)
+    return false;
+  const uint64_t headersEnd = 16 + numHeaders * 32;
+  uint64_t cursor = headersEnd;  // nomes e formas começam logo após os cabeçalhos
+  uint64_t dataTotal = 0;
+  for(uint64_t i = 0; i < numHeaders; i++) {
+    uint64_t nameLength, shapeLength, dataLength;
+    std::memcpy(&nameLength, base + 16 + i * 32, 8);
+    std::memcpy(&shapeLength, base + 16 + i * 32 + 16, 8);
+    std::memcpy(&dataLength, base + 16 + i * 32 + 24, 8);
+    if(nameLength > size || shapeLength > size / 4)
+      return false;
+    const uint64_t need = nameLength + shapeLength * 4;
+    if(need > size - cursor)
+      return false;
+    cursor += need;
+    if(dataLength > size)
+      return false;
+    dataTotal += dataLength;
+    if(dataTotal > size)
+      return false;
+  }
+  // alinhamento: 8 bytes com o tamanho do preenchimento, depois o preenchimento
+  if(cursor > size - 8)
+    return false;
+  uint64_t aligned;
+  std::memcpy(&aligned, base + cursor, 8);
+  cursor += 8;
+  if(aligned > size - cursor)
+    return false;
+  cursor += aligned;
+  return dataTotal <= size - cursor;
 }
 
 // Marian binary model header: looks for the "..._QuantMultA" parameters that the
@@ -352,6 +403,12 @@ MCMAT_API mcmat_model* mcmat_load(const char* model_path, const char* vocab_src_
     mb::AlignedMemory model;
     if(!readFile(model_path, 256, kMaxModel, model, why)) {
       setErr(err, errlen, "model: " + why);
+      return nullptr;
+    }
+    // Antes de validateBinaryModel: a conta dela (numHeaders * 32) estoura com cabeçalho absurdo
+    // e o laço lê fora do buffer (access violation, que catch(...) não pega). Ver docs/TESTES.md.
+    if(!headersFit(model)) {
+      setErr(err, errlen, "model: header table is inconsistent (corrupt file)");
       return nullptr;
     }
     if(!mb::validateBinaryModel(model, model.size())) {

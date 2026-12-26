@@ -199,7 +199,7 @@ Decisão (25/12, tomada pelo projeto): (b). O motor não muda nesta etapa. Os mo
 ## 5. Como rodar
 
 ```
-cmake -S native -B native/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMCMAT_ENGINE_DIR="C:/Claude/Diogo/Skyrim/Mods/MCMAutoTranslator-github/translator"
+cmake -S native -B native/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMCMAT_ENGINE_DIR="<pasta Mods>/MCMAutoTranslator-github/translator"
 cmake --build native/build --target TranslationCore test_core tc_translate
 native/build/test_core.exe <pasta en-pt> golden/input_en.txt golden/output_en-pt.txt models/ar-en models/en-ar models/ur-en
 native/build/tc_translate.exe models/en-ar golden/smoke_en.txt

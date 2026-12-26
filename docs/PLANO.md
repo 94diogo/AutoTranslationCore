@@ -81,9 +81,11 @@ Feito:
 - DLL com motor e cache (API v1), 40 checagens; golden en-pt em 42 de 42.
 - Pares `ar`, `ur`, `mr`, `zh_hant` nos dois sentidos (item 3).
 
+Feito em 25/12 (item 4 e 5):
+- Pares `X-en` das 18 origens da v1 (9 do MCM, 4 da fase de língua nova, 5 novas), com golden e regressão (`tools/teste_origens_novas.py`).
+- FOMOD de origens (item 5): quatro zips em `releases/` (ar, ur, mr, zh_hant), testados por `tools/teste_pacote_nucleo.py` e `tools/simula_fomod.py`.
+
 Falta:
-- Pares `X-en` das outras origens (item 4).
-- FOMOD de origens (item 5). A pasta `releases/` está vazia.
 - Revisão da qualidade das saídas das línguas novas (item 6). Golden de regressão feito (`tools/teste_golden_novas.py`).
 - Teste de carga e de memória com a DLL final: medido (`docs/TESTES.md`, cerca de 330 MiB por par). Falta a medida no jogo, com o consumidor.
 - Testes de exibição e no jogo (itens 7 e 8).
@@ -96,7 +98,7 @@ O teste de compatibilidade do item 6 está coberto pelo golden en-pt (42 de 42).
 4. Pares da origem `X-en` para cada língua de origem que o FOMOD oferece. Para ler vietnamita, bengali, hindi, indonésio ou turco, os pares precisam estar na v1 e passar no teste. Se não estiverem, essas origens não aparecem no FOMOD da v1. O islandês fica fora do FOMOD da v1 e entra na Etapa 4 (decidido em 25/12).
 5. FOMOD de origens no pacote do núcleo: as origens da v1, todas marcadas, inglês travado (ver `docs/ANALISE-FOMOD-ORIGENS.md`).
 6. Testes: golden set para cada língua nova (feito como regressão); teste de compatibilidade (mesma fila, mesma saída); teste de carga com a DLL final (feito, ver `docs/TESTES.md`).
-7. Teste de exibição no jogo, antes da Etapa 3: árabe e urdu (escrita da direita para a esquerda, letras ligadas), marathi (letras combinadas) e chinês tradicional (fonte). Ainda não foi feito.
+7. Teste de exibição no jogo, antes da Etapa 3: árabe e urdu (escrita da direita para a esquerda, letras ligadas), marathi (letras combinadas) e chinês tradicional (fonte). Feito em livro de teste em 25/12 (`docs/TESTES.md`); o teste com o consumidor fica para a Etapa 2.
 8. Testes no jogo só depois dos testes de programa, no perfil MmXJHs_Hg, nunca no perfil Default (que não existe mais).
 
 
@@ -159,6 +161,6 @@ Para o código do núcleo, a revisão também confere: thread do jogo ou thread 
 - Memória: os modelos não são compartilhados entre `LoadLibrary` do mesmo caminho. O ganho vem do cache por par dentro do núcleo (Etapa 1).
 - Modelos `tiny`: bengali, hindi, indonésio e turco têm qualidade menor. Precisam de teste de tradução antes de publicar.
 - Islandês: decidido em 25/12 (tabela de decisões). O build do Firefox não foi conferido daqui; o teste de qualidade cobre isso antes de publicar.
-- Escrita no jogo: árabe, urdu, marathi e chinês tradicional nunca foram testados na tela do jogo.
+- Escrita no jogo: testada em livro de teste em 25/12 (árabe, urdu, marathi e chinês tradicional, sem caixas), não com um mod consumidor. Falta o teste com o MCM usando o núcleo (nível 9).
 - Pacote maior para a primeira língua nova: ler as 19 origens faz o núcleo pesar cerca de 510 MB para baixar (estimativa; os 9 pares X-en já medidos somam 386,4 MB descompactados sem lex.bin, ver ROTEIRO-ONDAS.md). É a escolha do autor, mas precisa aparecer na página.
 - Tamanho para quem já tem PT-BR: migrar PT-BR para ler as 10 línguas novas sobe o pacote de 281 para cerca de 470 a 490 MB (estimativa, ROTEIRO-ONDAS.md). A economia só aparece com dois ou mais mods instalados.

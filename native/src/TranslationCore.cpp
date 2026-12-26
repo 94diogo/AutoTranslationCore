@@ -132,6 +132,11 @@ bool ResolveDir(const char* dir, std::string& loadPath, std::string& key, std::s
     HANDLE h = CreateFileW(open.c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
                            nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
     if (h == INVALID_HANDLE_VALUE) { err = std::string("pasta inexistente: ") + dir; return false; }
+    // Fecha o handle em qualquer saída, inclusive se a alocação do buffer lançar bad_alloc.
+    struct HandleCloser {
+        HANDLE h;
+        ~HandleCloser() { CloseHandle(h); }
+    } closer{h};
 
     std::vector<wchar_t> buf(1024);
     DWORD len = GetFinalPathNameByHandleW(h, buf.data(), static_cast<DWORD>(buf.size()), FILE_NAME_NORMALIZED);
@@ -139,10 +144,9 @@ bool ResolveDir(const char* dir, std::string& loadPath, std::string& key, std::s
         buf.resize(static_cast<size_t>(len) + 1);
         len = GetFinalPathNameByHandleW(h, buf.data(), static_cast<DWORD>(buf.size()), FILE_NAME_NORMALIZED);
     }
-    CloseHandle(h);
-    if (len == 0 || len >= buf.size()) { err = std::string("caminho final não resolvido: ") + dir; return false; }
-
-    std::wstring fin(buf.data(), len);  // o Windows devolve o caminho com prefixo de caminho longo
+    // Se o Windows não devolver o caminho final (alguns discos virtuais), usa o caminho de abertura, que já
+    // tem o prefixo \\?\ quando é longo. O código seguinte espera esse prefixo.
+    std::wstring fin = (len > 0 && len < buf.size()) ? std::wstring(buf.data(), len) : open;  // o Windows devolve o caminho com prefixo de caminho longo
     std::wstring plain = fin;
     if (plain.compare(0, 8, L"\\\\?\\UNC\\") == 0) plain = L"\\\\" + plain.substr(8);
     else if (plain.compare(0, 4, L"\\\\?\\") == 0) plain = plain.substr(4);

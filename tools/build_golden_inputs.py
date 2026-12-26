@@ -12,7 +12,7 @@ import os, re, sys
 SCRATCH = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(SCRATCH, "golden")
 os.makedirs(OUT, exist_ok=True)
-REPO = r"C:\Claude\Diogo\Skyrim\Mods\MCMAutoTranslator-github"
+REPO = os.environ.get("MCMAT_REPO") or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "MCMAutoTranslator-github")
 CACHE = os.path.join(os.environ["USERPROFILE"], "OneDrive", "Documentos", "My Games",
                      "Skyrim Special Edition", "SKSE", "MCMAutoTranslator", "cache_pl.tsv")
 

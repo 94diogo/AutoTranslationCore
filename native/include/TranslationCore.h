@@ -13,7 +13,14 @@
  *   2    par sem model.bin ou vocab.src.spm, ou falha ao carregar (arquivo corrompido)
  *   3    modelo com falha de tradução e ainda em uso: solte as referências e peça de novo
  *   9    erro interno (exceção capturada); a mensagem vem em err
- *   100+r  erro do motor, r é o código do mcmat (ex.: 105 = exceção dentro do motor, no catch de mcmat_translate)
+ *   100+r  erro do motor, r é o código do mcmat (ex.: 105 = exceção dentro do motor, no catch de mcmat_translate);
+ *          um inputs[i] NULL em Translate devolve 101
+ * Texto de entrada que não é UTF-8 válido: o motor devolve o texto sem mudança, com código 0. O núcleo não valida o texto.
+ * O núcleo não lê manifest.json nem confere o vocabulário contra o modelo: um vocabulário trocado pode carregar e traduzir
+ * sem erro. Quem chama deve conferir o SHA-256 antes de GetModel. Um model.bin alterado de propósito pode ainda derrubar
+ * o processo (limite conhecido: não confere a forma de cada tensor contra o dataLength, o campo type, o alinhamento dos dados nem se o nome termina em NUL).
+ * GetModel e ReleaseModel esperam o apiMutex quando precisam carregar ou descarregar um par, e Translate sempre espera.
+ * Por isso, carga e descarga de par não devem ser feitas na thread principal do jogo enquanto outra thread traduz.
  * Version devolve 0 e LoadedCount devolve -1 se algo der errado (não há como reportar o erro).
  *
  * Uso: TC_GetApi(1) devolve a tabela. Cada GetModel devolve um handle novo, e cada handle precisa de um

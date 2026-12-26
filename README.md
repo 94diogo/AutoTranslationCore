@@ -9,7 +9,7 @@ Motor de tradução compartilhado para os mods de tradução do Skyrim Special E
 
 Hoje MAT, PAT e SMAT carregam cada um a própria cópia do motor e dos modelos. O DAT usa outro motor. Este repositório reúne o motor em um só lugar. Cada mod continua sendo um pacote próprio, com a sua função.
 
-**Estado:** Etapa 1 em andamento. A DLL do núcleo (API v1 e cache de modelos) está compilada e testada localmente. Faltam os pares das outras origens, o FOMOD, a revisão de qualidade das línguas novas e os testes no jogo. Nada foi publicado, e nenhum mod depende deste repositório ainda.
+**Estado:** Etapa 1 em andamento. A DLL do núcleo (API v1 e cache de modelos) está compilada e testada localmente. Os pares das origens e o FOMOD estão prontos e testados. Faltam a revisão de qualidade das línguas novas (modelos pequenos), o teste no caminho do MO2 e a publicação. Nada foi publicado, e nenhum mod depende deste repositório ainda.
 
 ## Onde começar
 
@@ -28,10 +28,12 @@ Hoje MAT, PAT e SMAT carregam cada um a própria cópia do motor e dos modelos. 
 | --- | --- |
 | `docs/` | Desenho, planos e análises. |
 | `native/` | Código do núcleo (DLL `TranslationCore.dll`, API v1), testes e CMake. |
-| `tools/` | Scripts de medição, geração dos textos de teste e dois testes (golden das línguas novas e cobertura de fontes). Ver `docs/TESTES.md`. |
+| `tools/` | Scripts de medição, geração dos textos de teste e testes (golden das línguas novas, origens novas, corrupção, pacote, FOMOD e cobertura de fontes). Ver `docs/TESTES.md`. |
 | `golden/` | Textos de teste e a saída esperada: en-pt com referência de teste; en-ar, en-ur, en-mr e en-zh_hant como regressão (gerada pelo motor, não revisada); ida e volta X-en. |
 | `models/` | Modelos locais para teste. Não vai para o Git (ignorado). |
 | `releases/` | Pacotes gerados. Não vai para o Git (ignorado). |
+| `licenses/` | Avisos de licença das bibliotecas que a DLL usa (`THIRD-PARTY.txt`). Vai para dentro do pacote. |
+| `nexus/` | Texto da página do Nexus (rascunho, não publicado). |
 
 ## Línguas
 
@@ -39,4 +41,4 @@ Onda 0: árabe (ar), urdu (ur), marathi (mr) e chinês tradicional (zh_hant). De
 
 ## Licença
 
-Os modelos vêm do projeto Firefox Translations (Mozilla), sob MPL 2.0. O código do núcleo deste repositório está sob MPL 2.0 (arquivo `LICENSE`), a mesma licença do motor Bergamot que ele usa. Decisão do projeto em 25/12; confirmar com o autor antes da primeira versão publicada.
+Os modelos vêm do projeto Firefox Translations (Mozilla), sob MPL 2.0. O código do núcleo deste repositório está sob MPL 2.0 (arquivo `LICENSE`), a mesma licença do motor Bergamot que ele usa. Licença escolhida pelo projeto em 25/12.
