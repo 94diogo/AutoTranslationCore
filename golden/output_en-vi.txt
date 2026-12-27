@@ -1,0 +1,42 @@
+Bật
+Người khuyết tật
+Tướng quân
+Gỡ lỗi
+Cài đặt
+Bật người theo dõi cướp bóc
+Hiển thị thông báo
+Người theo dõi tối đa
+Người theo dõi sẽ nhặt mũi tên sau khi chiến đấu. Yêu cầu một tiết kiệm tải lại.
+Nhấn phím này để mở menu người theo dõi.
+Mặc định: {0} giây
+Cơ hội: {1}%
+Tìm thấy vàng: %d
+<font color='#ff0000'>Cảnh báo:</font> điều này không thể được hoàn tác.
+Tùy chọn này không có sẵn.\nCài đặt mod bắt buộc trước.
+Sức chịu đựng
+Magicka
+Dragonborn
+Lydia sẽ gánh vác gánh nặng của cô.
+Chỉ có các công trình ở Whiterun và các thành phố lớn khác.
+Khung Follower của Nether
+Áo Giáp Unequip
+Unequip tất cả các áo giáp trước khi sử dụng nhóm?\\nMặc định: {}
+Vô hiệu hóa vị trí của mục 3D.\\nMặc định: {}
+Điều khiển này đòi hỏi một bản đồ bàn phím.
+Vô hiệu hóa màu sắc Icon
+Vô hiệu hóa vị trí
+Chìa khóa này đã được lập bản đồ để:\\n{}\\n\\nBạn có chắc chắn muốn tiếp tục?
+Ẩn hiệu ứng với thời gian còn lại cao hơn thế này. 0 để hiển thị tất cả.\\nMặc định: {}
+Hiển thị trợ giúp nút
+Follower Equip Control
+Số lượng các mục cần thiết để kích hoạt menu số lượng, hoặc 0 để vô hiệu hóa nó.\\nMặc định: {}
+Người theo dõi Loot
+Lời bài hát: Dragonborn's Bestiary
+Khung người theo dõi SLOP
+Thực vật học
+Người theo dõi Forage
+Đi Với Tôi
+Người theo dõi động lực Banter
+Ajustar o Follower Loot (bằng tiếng Anh)
+Những con đường của người bạn đồng hành
+O Follower Auto Equip cuida disso

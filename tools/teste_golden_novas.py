@@ -19,7 +19,7 @@ import os
 import subprocess
 import sys
 
-PARES = ["ar", "ur", "mr", "zh_hant"]
+PARES = ["ar", "ur", "mr", "zh_hant", "id", "hi", "bn", "is", "vi"]
 MARCADORES = ["{}", "%d", "%s", "\\n"]
 
 

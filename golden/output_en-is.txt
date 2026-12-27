@@ -1,0 +1,42 @@
+Virkja
+Fatlað
+Almennur
+Kembiforrit
+Stillingar
+Virkja fylgismaður looting
+Sýna tilkynningar
+Hámarks fylgjendur
+Fylgjendur munu taka upp örvar eftir bardaga. Krefst spara endurhleðslu.
+Ýttu á þennan takka til að opna fylgisvalmyndina.
+Sjálfgefið: {0} sekúndur
+Tækifæri: {1}%
+Gull fannst: %d
+<font color='#ff000'> Viðvörun:</font> þetta er ekki hægt að afturkalla.
+Þessi valkostur er ekki í boði.\ Settu upp nauðsynlegt mod fyrst.
+Þol
+töframaður
+Dragonborn
+Lydia mun bera byrðar þínar.
+Aðeins virkar í Whiterun og öðrum helstu borgum.
+Nether's Follower Framework (Fylgjendarammi)
+Unequip Brynja
+Unequip öll brynja fyrir hópnotkun?\\nDefault: {}
+Slökkt á staðsetningu 3D hlutarins.\\nSjálfgefið: {}
+Þessi stjórn krefst lyklaborðskortlagningar.
+Slökkva á táknum litum
+Slökkva á staðsetningu
+Þessi lykill er nú þegar kortlagður til:\\n{}\\n\nARe þú viss um að þú viljir halda áfram?
+Fela áhrif með eftir tíma hærri en þetta. 0 til að sýna allt.\\nDefault: {}
+Sýna Hnappur Hjálp
+Fylgjandi Equip Control
+Fjöldi atriða sem þarf til að kveikja á magnvalmyndinni, eða 0 til að slökkva á því.\\nDefault: {}
+Fylgismaður Loot
+Drekafæddur í The Dragonborn's Bestiary
+SLOP Fylgjendarammi
+Fylgismaður tækni
+Fylgismaður Forage
+Ganga Með Mér
+Dynamic Fylgimaður Banter
+Ajustar eða Fylgismaður Loot
+Leiðir félagans
+O Fylgismaður Auto Equip cuida disso

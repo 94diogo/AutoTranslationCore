@@ -116,7 +116,10 @@ def main(argv):
             dst = el.getAttribute("destination")
             if src != dst:
                 falhas.append(f"FOMOD: origem e destino diferentes: {src} -> {dst}")
-            if not dst.replace("/", "\\").startswith(BASE.replace("/", "\\") + "\\"):
+            dst_norm = dst.replace("/", "\\")
+            # a única exceção é a fonte opcional, que vai para Data\Interface\fonts_en.swf
+            fonte_ok = dst_norm == "Interface\\fonts_en.swf" and src == dst
+            if not dst_norm.startswith(BASE.replace("/", "\\") + "\\") and not fonte_ok:
                 falhas.append(f"FOMOD: destino fora do núcleo: {dst}")
         pares_req = {el.getAttribute("source").replace("/", "\\").split("\\")[-1]
                      for pai in doc.getElementsByTagName("requiredInstallFiles")

@@ -1,26 +1,31 @@
-[font=Trebuchet MS]
-[center][size=5][color=#e0b050][b]Auto Translation Core[/b][/color][/size]
-[i]The shared translation engine for the MCM Auto Translator. It runs on your PC, offline.[/i][/center]
+[center][font=Trebuchet MS][img]https://raw.githubusercontent.com/94diogo/AutoTranslationCore/main/docs/images/titulo_core.png[/img]
+[i]The shared translation engine for the [url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM Auto Translator[/url]. It runs on your PC, offline.[/i][/center]
 
 [line]
 
 [size=4][color=#e0b050][b]What it is[/b][/color][/size]
-This mod is the shared base for the [url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM Auto Translator[/url]. It holds the translation engine and the language models, so later translation mods can share one copy instead of each carrying its own.
+I built this as the shared base for the [url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM Auto Translator[/url]. The engine and the language models live here, so later translation mods can share one copy instead of each carrying its own.
 
-Installed alone, it changes nothing in the game. The MCM Auto Translator 1.9.0 or later uses it, so install that version too.
+On its own it changes nothing in the game. You'll need [url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM Auto Translator[/url] 1.9.0 or later, which uses it, so install that too.
 
 [size=4][color=#e0b050][b]Languages[/b][/color][/size]
-Each download adds one language. Download only the one you play in.
+Each download adds one language, so grab only the one you play in. The [url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM Auto Translator[/url] page has a file for each of these languages that calls this engine; the models themselves come from this page.
 [list]
 [*][b]Arabic[/b] (ar)
 [*][b]Urdu[/b] (ur)
 [*][b]Marathi[/b] (mr)
 [*][b]Traditional Chinese[/b] (zh_hant)
+[*][b]Hindi[/b] (hi)
+[*][b]Bengali[/b] (bn)
+[*][b]Vietnamese[/b] (vi)
+[*][b]Icelandic[/b] (is)
 [/list]
-Each file is the translation model for one language. Its package also reads text from English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian, Simplified Chinese, Vietnamese, Bengali, Hindi, Indonesian and Turkish, and from the other three new languages. The MCM Auto Translator decides which source languages it uses; its page says which ones.
+Each file is the translation model for one language. Its package also reads text from English, German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian, Simplified Chinese, Turkish and Indonesian, and from the other languages on this list. I don't pick the source languages here. The [url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM Auto Translator[/url] page says which ones it uses, so you'll find them there.
+
+Eight languages are live right now: Arabic, Urdu, Marathi, Traditional Chinese, Hindi, Bengali, Vietnamese and Icelandic. Each one is its own file on this page. I'll move the older languages to this same engine later, one at a time, and the other translation mods ([url=https://www.nexusmods.com/skyrimspecialedition/mods/203404]MCM[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/203849]Plugin[/url], [url=https://www.nexusmods.com/skyrimspecialedition/mods/204122]Dialogue[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/204301]SKSE Menu Auto Translator[/url]) will follow. Nothing changes for a language until its turn comes, and each move will be in the changelog. The main reason is space. A language several mods use gets stored once, not once per mod. That means smaller downloads, and one engine to update instead of four. It's a bigger change than it looks, so I'm doing it slowly.
 
 [size=4][color=#e0b050][b]The download[/b][/color][/size]
-About 470 MB per language. In the installer you choose which source languages to install. English is always installed, and all the others are ticked by default. Unticking a language saves disk space. It does not make the download smaller.
+About 470 MB per language. In the installer you choose which source languages to install. English is always installed, and all the others come ticked by default. You don't have to keep them all. Unticking a language saves disk space, but it won't make the download smaller.
 
 [size=4][color=#e0b050][b]Requirements[/b][/color][/size]
 [list]
@@ -29,9 +34,10 @@ About 470 MB per language. In the installer you choose which source languages to
 
 [size=4][color=#e0b050][b]Good to know[/b][/color][/size]
 [list]
-[*]It is a machine translation. It is good for understanding a menu, not perfect.
-[*]The engine and the models work with the translation mods only. Items, dialogue, books and quests are not touched.
-[*]The language models are from Mozilla's Firefox Translations project. They are unpacked from Mozilla's files and renamed, with the licence and sources in the mod folder.
+[*]It's machine translation, so it helps you follow a menu without being perfect.
+[*]The engine only serves translation mods. It doesn't touch items, dialogue, books or quests.
+[*]The language models come from Mozilla's Firefox Translations project. I unpacked them from Mozilla's files and renamed them. The licence and sources are in the mod folder.
+[*]Arabic, Urdu, Marathi, Hindi, Bengali, Vietnamese and Traditional Chinese need a font for their letters. The installer offers an optional menu font for them. Pick it if the menus show boxes instead of letters.
 [*]For Skyrim Special Edition.
 [/list]
 
@@ -45,6 +51,7 @@ About 470 MB per language. In the installer you choose which source languages to
 [list]
 [*]The translation engine, the inference code and the language models come from Mozilla's [url=https://github.com/mozilla/translations]Firefox Translations[/url] project (Mozilla Public License 2.0).
 [*]Other libraries built into the engine (Marian, intgemm, SentencePiece, PCRE2 and more) keep their own licences, listed in THIRD-PARTY.txt in the mod folder.
+[*]The optional menu font combines Noto fonts (Noto Naskh Arabic, Noto Sans Devanagari, Noto Sans Bengali and Noto Sans CJK) under the SIL Open Font License 1.1. The licence texts are in the licenses-fontes folder of the mod.
 [/list]
 
 [size=2]Source code: [url=https://github.com/94diogo/AutoTranslationCore]GitHub[/url][/size][/font]

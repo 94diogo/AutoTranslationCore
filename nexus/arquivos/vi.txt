@@ -1,0 +1,1 @@
+Công cụ dịch dùng chung cho MCM Auto Translator. Tệp này chứa mô hình dịch từ tiếng Anh sang tiếng Việt và từ tiếng Việt sang tiếng Anh. Cài cùng MCM Auto Translator 1.9.0 hoặc bản mới hơn. Chạy trên máy của bạn, không cần kết nối internet.

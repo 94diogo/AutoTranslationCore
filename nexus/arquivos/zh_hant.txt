@@ -1,0 +1,1 @@
+MCM Auto Translator 共用的翻譯引擎。此檔案包含英文到繁體中文，以及繁體中文到英文的翻譯模型。請搭配 MCM Auto Translator 1.9.0 或更新版本安裝。在您的電腦上離線運作。

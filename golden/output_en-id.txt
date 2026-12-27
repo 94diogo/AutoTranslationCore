@@ -1,0 +1,42 @@
+Dapat Dimungkinkan
+Penyandang Cacat
+Jenderal
+Debug
+Pengaturan
+Memungkinkan penjarahan pengikut
+Menunjukkan pemberitahuan
+Pengikut maksimum
+Pengikut akan mengambil panah setelah pertempuran. Memerlukan reload save.
+Tekan tombol ini untuk membuka menu follower.
+Default: {0} detik
+Kesempatan: {1}%
+Emas ditemukan: %d
+<font color='#ff0000'>Peringatan: </font> ini tidak dapat dibatalkan.
+Pilihan ini tidak tersedia. \Instald mod yang diperlukan terlebih dahulu.
+Stamina
+Magkaka
+Dragonborn
+Lydia akan menanggung beban Anda.
+Hanya bekerja di Whiterun dan kota-kota besar lainnya.
+Kerangka Pengikut Nether
+Pelindung Pelindung
+Menggali semua baju besi sebelum Grup Use?\nDefault: {}
+Pemosisian Penyandang Cacat dari Item 3D.\nDefault: {}
+Kontrol ini membutuhkan pemetaan keyboard.
+Warna Ikon Penyandang Cacat
+Penonaktifan Posisi
+Kunci ini sudah dipetakan untuk:\\n{}\\\\\\n Apakah Anda yakin ingin melanjutkan?
+Sembunyikan efek dengan sisa waktu yang lebih tinggi dari ini. 0 untuk menunjukkan semua.\nDefault: {}
+Menunjukkan Bantuan Tombol
+Pengikut Equip Control
+Jumlah item yang diperlukan untuk memicu menu kuantitas, atau 0 untuk menonaktifkannya. \\nDefault: {}
+Pengikut Loot
+Buku Terbangkan Naga Naga
+Kerangka Pengikut SLOP
+Taktik Pengikut
+Pengikut Mencari Makan
+Berjalan Dengan Saya
+Pengikut Dinamis Olok-olok
+Ajustar atau Pengikut Loot
+Jalur dari Companion
+O Pengikut Auto Equip cuida disso

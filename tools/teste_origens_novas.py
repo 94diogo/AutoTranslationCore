@@ -28,6 +28,8 @@ PARES = [
     "ar-en", "ur-en", "mr-en", "zh_hant-en",
     # as 5 novas (tiny, Release)
     "vi-en", "bn-en", "hi-en", "id-en", "tr-en",
+    # islandês (v1, entrada feita pela tradução en-is; não revisada)
+    "is-en",
 ]
 
 

@@ -1,0 +1,1 @@
+Sameiginleg þýðingarvél fyrir MCM Auto Translator. Þessi skrá inniheldur þýðingarlíkön úr ensku yfir í íslensku og úr íslensku yfir í ensku. Settu hana upp með MCM Auto Translator 1.9.0 eða nýrri útgáfu. Hún keyrir á tölvunni þinni án nettengingar.

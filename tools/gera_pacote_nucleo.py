@@ -28,6 +28,7 @@ MODELOS = os.path.join(RAIZ, "models")
 DLL = os.path.join(RAIZ, "native", "build", "TranslationCore.dll")
 LICENCA = os.path.join(RAIZ, "LICENSE")
 AVISOS = os.path.join(RAIZ, "licenses", "THIRD-PARTY.txt")
+LICENCAS_FONTES = os.path.join(RAIZ, "licenses", "fontes")
 DEST_BASE = "SKSE\\Plugins\\TranslationCore"
 
 # Origens da v1 (todas com par X-en pronto e testado em golden/origens-novas/).
@@ -38,6 +39,7 @@ ORIGENS = {
     "zh": "Chinês simplificado",
     "ar": "Árabe", "ur": "Urdu", "mr": "Marathi", "zh_hant": "Chinês tradicional",
     "vi": "Vietnamita", "bn": "Bengali", "hi": "Hindi", "id": "Indonésio", "tr": "Turco",
+    "is": "Islandês",
 }
 NOME_DESTINO = dict(ORIGENS, en="Inglês")
 
@@ -64,6 +66,10 @@ def conferir_entradas(destino):
     for caminho in (DLL, LICENCA):
         if not os.path.isfile(caminho):
             faltas.append(caminho)
+    if destino in FONTE_DESTINOS and not os.path.isfile(SWF_COMBINADO):
+        faltas.append(SWF_COMBINADO)
+    if destino in FONTE_DESTINOS and not os.listdir(LICENCAS_FONTES):
+        faltas.append(LICENCAS_FONTES)
     pares = [f"en-{destino}", f"{destino}-en"] + [f"{o}-en" for o in origens_para(destino)]
     for par in pares:
         for nome in ("model.bin", "vocab.src.spm", "vocab.trg.spm", "manifest.json"):
@@ -83,7 +89,7 @@ ENDONIMO = {
     "ko": "한국어", "pt": "Português", "ru": "Русский", "zh": "简体中文",
     "ar": "العربية", "ur": "اردو", "mr": "मराठी", "zh_hant": "繁體中文",
     "vi": "Tiếng Việt", "bn": "বাংলা", "hi": "हिन्दी", "id": "Bahasa Indonesia", "tr": "Türkçe",
-    "en": "English",
+    "is": "Íslenska", "en": "English",
 }
 TEXTOS = {
     "ar": {
@@ -106,7 +112,41 @@ TEXTOS = {
         "passo": "來源語言", "grupo": "來源語言（英語一律安裝）",
         "desc": "讀取{origem}文字並翻譯成{alvo}。如果沒有模組會使用此語言，請取消勾選：硬碟占用會變小，下載大小不變。",
     },
+    "hi": {
+        "alvo": "हिन्दी", "modulo": "TranslationCore: हिन्दी कोर", "groups": "अनुवाद",
+        "passo": "स्रोत भाषाएँ", "grupo": "स्रोत भाषाएँ (अंग्रेज़ी हमेशा इंस्टॉल होती है)",
+        "desc": "{origem} में लिखा टेक्स्ट पढ़ता है और उसे {alvo} में अनुवाद करता है। अगर कोई मॉड यह भाषा इस्तेमाल नहीं करेगा तो चुनाव हटा दें: डिस्क पर जगह कम लगेगी; डाउनलोड का आकार नहीं बदलता।",
+    },
+    "bn": {
+        "alvo": "বাংলা", "modulo": "TranslationCore: বাংলা কোর", "groups": "অনুবাদ",
+        "passo": "উৎস ভাষা", "grupo": "উৎস ভাষা (ইংরেজি সবসময় ইনস্টল হয়)",
+        "desc": "{origem} লেখা পড়ে এবং {alvo}-তে অনুবাদ করে। কোনো মড এই ভাষা ব্যবহার না করলে চিহ্ন তুলে দিন: ডিস্কে জায়গা কম লাগবে; ডাউনলোডের আকার বদলায় না।",
+    },
+    "vi": {
+        "alvo": "Tiếng Việt", "modulo": "TranslationCore: lõi tiếng Việt", "groups": "Dịch",
+        "passo": "Ngôn ngữ nguồn", "grupo": "Ngôn ngữ nguồn (luôn cài tiếng Anh)",
+        "desc": "Đọc văn bản viết bằng {origem} và dịch sang {alvo}. Bỏ chọn nếu không mod nào dùng ngôn ngữ này: dung lượng ổ đĩa giảm; kích thước tải xuống không đổi.",
+    },
+    "is": {
+        "alvo": "Íslenska", "modulo": "TranslationCore: íslenskur kjarni", "groups": "Þýðing",
+        "passo": "Upprunamál", "grupo": "Upprunamál (enska er alltaf sett upp)",
+        "desc": "Les texta á {origem} og þýðir hann yfir á {alvo}. Taktu hakið af ef enginn mod notar þetta tungumál: minna pláss á diski; stærð niðurhals breytist ekki.",
+    },
 }
+
+# Fonte combinada (fonts_en.swf, Data\Interface): só para os destinos cujo alfabeto a fonte vanilla não tem.
+FONTE_DESTINOS = {"ar", "ur", "mr", "hi", "bn", "vi", "zh_hant"}
+SWF_COMBINADO = os.path.join(RAIZ, "fonts", "fonts_en.swf")
+FONTE_TEXTOS = {
+    "ar": ("خط الترجمة (fonts_en.swf)", "يضيف حروف اللغات المختارة إلى قوائم اللعبة. اختره إذا ظهرت مربعات بدلاً من الحروف."),
+    "ur": ("ترجمہ کا فونٹ (fonts_en.swf)", "کھیل کے مینو میں منتخب زبانوں کے حروف شامل کرتا ہے۔ اگر حروف کی جگہ چوکور خانے نظر آئیں تو اسے منتخب کریں۔"),
+    "mr": ("भाषांतर फॉन्ट (fonts_en.swf)", "निवडलेल्या भाषांची अक्षरे खेळाच्या मेनूमध्ये जोडते. अक्षरांऐवजी चौकोन दिसत असल्यास हा पर्याय निवडा."),
+    "hi": ("अनुवाद फ़ॉन्ट (fonts_en.swf)", "चुनी गई भाषाओं के अक्षर गेम के मेनू में जोड़ता है। अगर अक्षरों की जगह चौकोर डिब्बे दिखें तो इसे चुनें।"),
+    "bn": ("অনুবাদ ফন্ট (fonts_en.swf)", "নির্বাচিত ভাষার অক্ষর গেমের মেনুতে যুক্ত করে। অক্ষরের জায়গায় বাক্স দেখা গেলে এটি বেছে নিন।"),
+    "vi": ("Phông chữ dịch (fonts_en.swf)", "Thêm chữ của các ngôn ngữ đã chọn vào menu trò chơi. Chọn nếu thấy ô vuông thay cho chữ."),
+    "zh_hant": ("翻譯字型 (fonts_en.swf)", "把所選語言的字加入遊戲選單。如果文字顯示成方框，請選取此項。"),
+}
+
 
 def escreve_fomod(stage, destino, pares_origem, versao):
     pasta = os.path.join(stage, "fomod")
@@ -141,6 +181,28 @@ def escreve_fomod(stage, destino, pares_origem, versao):
                 f'\t\t\t\t\t\t</plugin>\n')
 
     opcoes = "".join(opcao(o) for o in pares_origem)
+    passo_fonte = ""
+    if destino in FONTE_DESTINOS:
+        nome_fonte, desc_fonte = FONTE_TEXTOS[destino]
+        passo_fonte = (
+            f'\t\t<installStep name="{escape(nome_fonte)}">\n'
+            f'\t\t\t<optionalFileGroups order="Explicit">\n'
+            f'\t\t\t\t<group name="{escape(nome_fonte)}" type="SelectAny">\n'
+            f'\t\t\t\t\t<plugins order="Explicit">\n'
+            f'\t\t\t\t\t\t<plugin name="{escape(nome_fonte)}">\n'
+            f'\t\t\t\t\t\t\t<description>{escape(desc_fonte)}</description>\n'
+            f'\t\t\t\t\t\t\t<files>\n'
+            f'\t\t\t\t\t\t\t\t<file source="Interface\\fonts_en.swf" destination="Interface\\fonts_en.swf" priority="0"/>\n'
+            f'\t\t\t\t\t\t\t</files>\n'
+            f'\t\t\t\t\t\t\t<typeDescriptor>\n'
+            f'\t\t\t\t\t\t\t\t<type name="Recommended"/>\n'
+            f'\t\t\t\t\t\t\t</typeDescriptor>\n'
+            f'\t\t\t\t\t\t</plugin>\n'
+            f'\t\t\t\t\t</plugins>\n'
+            f'\t\t\t\t</group>\n'
+            f'\t\t\t</optionalFileGroups>\n'
+            f'\t\t</installStep>\n'
+        )
     modulo = f"""<?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
 \t<moduleName>{escape(tx["modulo"])}</moduleName>
@@ -161,7 +223,7 @@ def escreve_fomod(stage, destino, pares_origem, versao):
 \t\t\t\t</group>
 \t\t\t</optionalFileGroups>
 \t\t</installStep>
-\t</installSteps>
+{passo_fonte}\t</installSteps>
 </config>
 """
     with io.open(os.path.join(pasta, "ModuleConfig.xml"), "w", encoding="utf-8", newline="\r\n") as f:
@@ -202,8 +264,16 @@ def monta(destino, saida, versao):
     shutil.copyfile(LICENCA, os.path.join(base, "LICENSE.txt"))
     # avisos das bibliotecas embutidas na DLL (bergamot, Marian, intgemm, SentencePiece, PCRE2... MIT, BSD, MPL)
     shutil.copyfile(AVISOS, os.path.join(base, "THIRD-PARTY.txt"))
+    # licença SIL OFL das fontes (fonts_en.swf combinado): o texto acompanha a fonte
+    os.makedirs(os.path.join(base, "licenses-fontes"), exist_ok=True)
+    for nome in sorted(os.listdir(LICENCAS_FONTES)):
+        shutil.copyfile(os.path.join(LICENCAS_FONTES, nome), os.path.join(base, "licenses-fontes", nome))
     for par in pares:
         shutil.copytree(pasta_modelo(par), os.path.join(base, "models", par), ignore=shutil.ignore_patterns("lex.bin"))
+    if destino in FONTE_DESTINOS:
+        # a fonte vai para Data\Interface (fora da pasta do núcleo); o FOMOD a instala como opção
+        os.makedirs(os.path.join(stage, "Interface"), exist_ok=True)
+        shutil.copyfile(SWF_COMBINADO, os.path.join(stage, "Interface", "fonts_en.swf"))
     escreve_sources(os.path.join(base, "models", "SOURCES.md"), pares)
     escreve_fomod(stage, destino, origens, versao)
     return stage, pares, origens
