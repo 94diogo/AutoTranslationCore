@@ -42,8 +42,20 @@ def ler_modulo(z):
         for el in pl.getElementsByTagName("folder") + pl.getElementsByTagName("file"):
             arquivos.append((el.tagName, el.getAttribute("source"), el.getAttribute("destination")))
         tipo = pl.getElementsByTagName("type")[0].getAttribute("name")
-        plugins.append({"nome": nome, "arquivos": arquivos, "padrao": tipo == "Recommended"})
+        # a fonte opcional (fonts_en.swf) não é origem: vai para Interface, fora do núcleo, e não tem par
+        fonte = any(os.path.basename(norm(src)) == "fonts_en.swf" for _, src, _ in arquivos)
+        plugins.append({"nome": nome, "arquivos": arquivos, "padrao": tipo == "Recommended", "fonte": fonte})
     return requeridos, plugins
+
+
+def pares_do_destino(destino):
+    """en não tem par próprio (é o pivô); pl é só destino (sem pl-en)."""
+    pares = []
+    if destino != "en":
+        pares.append(f"en-{destino}")
+    if destino not in ("en", "pl"):
+        pares.append(f"{destino}-en")
+    return pares
 
 
 def codigo(nome_plugin):
@@ -88,8 +100,8 @@ def main(argv):
     # os <file> obrigatórios têm que existir no zip; senão o instalador falha na hora
     faltam_req = [s for tag, s, _ in requeridos
                   if tag == "file" and norm(s) not in set(z.namelist())]
-    todos = [p["nome"] for p in plugins]
-    padrao = [p["nome"] for p in plugins if p["padrao"]]
+    todos = [p["nome"] for p in plugins if not p["fonte"]]
+    padrao = [p["nome"] for p in plugins if p["padrao"] and not p["fonte"]]
     so_ja_ko = [n for n in todos if codigo(n) in ("ja", "ko")]
 
     cenarios = [
@@ -110,8 +122,8 @@ def main(argv):
     destino = m_dest.group(1) if m_dest else None
     if destino is None:
         falhas.append("nome do zip não segue TranslationCore-<destino>-<versão>.zip")
-    elif sorted(pastas_req) != sorted([f"en-{destino}", f"{destino}-en"]):
-        falhas.append(f"FOMOD: pares obrigatórios {sorted(pastas_req)} não são en-{destino} e {destino}-en")
+    elif sorted(pastas_req) != sorted(pares_do_destino(destino)):
+        falhas.append(f"FOMOD: pares obrigatórios {sorted(pastas_req)} não são {pares_do_destino(destino)}")
     # avisos da licença são obrigatórios
     if not any(norm(s).endswith("THIRD-PARTY.txt") for _, s, _ in requeridos):
         falhas.append("FOMOD sem THIRD-PARTY.txt")
@@ -135,7 +147,9 @@ def main(argv):
         esperado_origens = sorted(codigo(n) + "-en" for n in escolhidos)
         ok_origens = instalados_origens == esperado_origens
         print("   pares obrigatórios:", sorted(obrig), "| pares instalados:", len(pares))
-        fora = [d for d in alvo if not norm(d).startswith(norm(BASE))]
+        # a fonte opcional vai para Interface (exceção conhecida, a mesma de teste_pacote_nucleo.py)
+        fora = [d for d in alvo if not norm(d).startswith(norm(BASE))
+                and os.path.basename(norm(d)) != "fonts_en.swf"]
         dentro = not fora
         print(f"\n== {titulo}: {len(escolhidos)} origens escolhidas")
         print("   pares instalados:", len(pares), "| origens instaladas:", len(instalados_origens))

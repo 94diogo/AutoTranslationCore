@@ -41,7 +41,7 @@ ORIGENS = {
     "vi": "Vietnamita", "bn": "Bengali", "hi": "Hindi", "id": "Indonésio", "tr": "Turco",
     "is": "Islandês",
 }
-NOME_DESTINO = dict(ORIGENS, en="Inglês")
+NOME_DESTINO = dict(ORIGENS, en="Inglês", pl="Polonês")
 
 
 def sha256(caminho):
@@ -52,8 +52,24 @@ def sha256(caminho):
     return h.hexdigest()
 
 
+# Origens sem teste de qualidade: bengali, hindi, indonésio e turco são `tiny` e precisam de teste antes de
+# publicar (docs/ROTEIRO-ONDAS.md). O par X-en continua no núcleo, mas não entra como origem no FOMOD.
+EM_DESENVOLVIMENTO = {"bn", "hi", "id", "tr"}
+
+
 def origens_para(destino):
-    return [o for o in ORIGENS if o != destino]
+    """Origens opcionais do pacote: todos os idiomas publicados, menos o destino. En e pl não são origem."""
+    return [o for o in ORIGENS if o != destino and o not in EM_DESENVOLVIMENTO]
+
+
+def pares_do_pacote(destino):
+    """en-X e X-en do destino (quando existem: en não tem en-en, pl não tem pl-en) e X-en de cada origem."""
+    pares = []
+    if destino != "en":
+        pares.append(f"en-{destino}")
+    if destino not in ("en", "pl"):
+        pares.append(f"{destino}-en")
+    return pares + [f"{o}-en" for o in origens_para(destino)]
 
 
 def pasta_modelo(par):
@@ -70,7 +86,7 @@ def conferir_entradas(destino):
         faltas.append(SWF_COMBINADO)
     if destino in FONTE_DESTINOS and not os.listdir(LICENCAS_FONTES):
         faltas.append(LICENCAS_FONTES)
-    pares = [f"en-{destino}", f"{destino}-en"] + [f"{o}-en" for o in origens_para(destino)]
+    pares = pares_do_pacote(destino)
     for par in pares:
         for nome in ("model.bin", "vocab.src.spm", "vocab.trg.spm", "manifest.json"):
             c = os.path.join(pasta_modelo(par), nome)
@@ -89,9 +105,64 @@ ENDONIMO = {
     "ko": "한국어", "pt": "Português", "ru": "Русский", "zh": "简体中文",
     "ar": "العربية", "ur": "اردو", "mr": "मराठी", "zh_hant": "繁體中文",
     "vi": "Tiếng Việt", "bn": "বাংলা", "hi": "हिन्दी", "id": "Bahasa Indonesia", "tr": "Türkçe",
-    "is": "Íslenska", "en": "English",
+    "is": "Íslenska", "en": "English", "pl": "Polski",
 }
 TEXTOS = {
+    "en": {
+        "alvo": "English", "modulo": "TranslationCore: English core", "groups": "Translation",
+        "passo": "Source languages", "grupo": "Source languages",
+        "desc": "Reads text written in {origem} and translates it into {alvo}. Untick it if no mod will use this language: less disk space; the download size does not change.",
+    },
+    "pl": {
+        "alvo": "polski", "modulo": "TranslationCore: rdzeń polski", "groups": "Tłumaczenie",
+        "passo": "Języki źródłowe", "grupo": "Języki źródłowe (angielski zawsze instalowany)",
+        "desc": "Czyta tekst w języku {origem} i tłumaczy go na {alvo}. Odznacz, jeśli żaden mod nie użyje tego języka: zajmuje mniej miejsca na dysku; rozmiar pobierania się nie zmienia.",
+    },
+    "pt": {
+        "alvo": "português", "modulo": "TranslationCore: núcleo português", "groups": "Tradução",
+        "passo": "Idiomas de origem", "grupo": "Idiomas de origem (inglês sempre instalado)",
+        "desc": "Lê textos escritos em {origem} e traduz para {alvo}. Desmarque se nenhum mod usar este idioma: ocupa menos espaço no disco; o tamanho do download não muda.",
+    },
+    "ru": {
+        "alvo": "русский", "modulo": "TranslationCore: русское ядро", "groups": "Перевод",
+        "passo": "Исходные языки", "grupo": "Исходные языки (английский устанавливается всегда)",
+        "desc": "Читает текст на языке {origem} и переводит его на {alvo}. Снимите отметку, если ни один мод не будет использовать этот язык: займёт меньше места на диске; размер загрузки не меняется.",
+    },
+    "ja": {
+        "alvo": "日本語", "modulo": "TranslationCore: 日本語コア", "groups": "翻訳",
+        "passo": "元の言語", "grupo": "元の言語（英語は常にインストール）",
+        "desc": "{origem}で書かれたテキストを読み、{alvo}に翻訳します。どのMODもこの言語を使わない場合はチェックを外してください: ディスク容量が減ります。ダウンロードサイズは変わりません。",
+    },
+    "zh": {
+        "alvo": "简体中文", "modulo": "TranslationCore：简体中文核心", "groups": "翻译",
+        "passo": "源语言", "grupo": "源语言（英语始终安装）",
+        "desc": "读取{origem}文本并翻译成{alvo}。如果没有模组使用此语言，请取消勾选：磁盘占用会减少，下载大小不变。",
+    },
+    "ko": {
+        "alvo": "한국어", "modulo": "TranslationCore: 한국어 코어", "groups": "번역",
+        "passo": "원본 언어", "grupo": "원본 언어 (영어는 항상 설치됨)",
+        "desc": "{origem}으로 쓰인 텍스트를 읽고 {alvo}로 번역합니다. 이 언어를 사용하는 모드가 없으면 선택을 해제하세요: 디스크 공간이 줄고, 다운로드 크기는 바뀌지 않습니다.",
+    },
+    "es": {
+        "alvo": "español", "modulo": "TranslationCore: núcleo español", "groups": "Traducción",
+        "passo": "Idiomas de origen", "grupo": "Idiomas de origen (el inglés siempre se instala)",
+        "desc": "Lee textos escritos en {origem} y los traduce al {alvo}. Desmárquelo si ningún mod usará este idioma: ocupa menos espacio en disco; el tamaño de la descarga no cambia.",
+    },
+    "it": {
+        "alvo": "italiano", "modulo": "TranslationCore: nucleo italiano", "groups": "Traduzione",
+        "passo": "Lingue di origine", "grupo": "Lingue di origine (l'inglese è sempre installato)",
+        "desc": "Legge i testi scritti in {origem} e li traduce in {alvo}. Deseleziona se nessun mod userà questa lingua: occupa meno spazio su disco; la dimensione del download non cambia.",
+    },
+    "de": {
+        "alvo": "Deutsch", "modulo": "TranslationCore: deutscher Kern", "groups": "Übersetzung",
+        "passo": "Ausgangssprachen", "grupo": "Ausgangssprachen (Englisch wird immer installiert)",
+        "desc": "Liest Texte in {origem} und übersetzt sie nach {alvo}. Abwählen, wenn kein Mod diese Sprache verwendet: spart Speicherplatz auf der Festplatte; die Download-Größe ändert sich nicht.",
+    },
+    "fr": {
+        "alvo": "français", "modulo": "TranslationCore : noyau français", "groups": "Traduction",
+        "passo": "Langues source", "grupo": "Langues source (l'anglais est toujours installé)",
+        "desc": "Lit les textes écrits en {origem} et les traduit en {alvo}. Décochez si aucun mod n'utilisera cette langue : cela libère de la place sur le disque ; la taille du téléchargement ne change pas.",
+    },
     "ar": {
         "alvo": "العربية", "modulo": "TranslationCore: نواة العربية", "groups": "الترجمة",
         "passo": "لغات المصدر", "grupo": "لغات المصدر (الإنجليزية تُثبَّت دائمًا)",
@@ -153,6 +224,11 @@ def escreve_fomod(stage, destino, pares_origem, versao):
     os.makedirs(pasta, exist_ok=True)
     tx = TEXTOS[destino]
     alvo = tx["alvo"]
+    # obrigatórios: só os pares do próprio destino (en-X e X-en); as origens são opcionais, mais abaixo
+    obrigatorios = ([f"en-{destino}"] if destino != "en" else []) + ([f"{destino}-en"] if destino not in ("en", "pl") else [])
+    pastas_obrigatorias = "".join(
+        f'\t\t<folder source="{DEST_BASE}\\models\\{par}" destination="{DEST_BASE}\\models\\{par}"/>\n'
+        for par in obrigatorios)
     info = f"""<?xml version="1.0" encoding="UTF-8"?>
 <fomod>
 \t<Name>{escape(tx["modulo"])}</Name>
@@ -211,8 +287,7 @@ def escreve_fomod(stage, destino, pares_origem, versao):
 \t\t<file source="{DEST_BASE}\\LICENSE.txt" destination="{DEST_BASE}\\LICENSE.txt"/>
 \t\t<file source="{DEST_BASE}\\THIRD-PARTY.txt" destination="{DEST_BASE}\\THIRD-PARTY.txt"/>
 \t\t<file source="{DEST_BASE}\\models\\SOURCES.md" destination="{DEST_BASE}\\models\\SOURCES.md"/>
-\t\t<folder source="{DEST_BASE}\\models\\en-{destino}" destination="{DEST_BASE}\\models\\en-{destino}"/>
-\t\t<folder source="{DEST_BASE}\\models\\{destino}-en" destination="{DEST_BASE}\\models\\{destino}-en"/>
+{pastas_obrigatorias}
 \t</requiredInstallFiles>
 \t<installSteps order="Explicit">
 \t\t<installStep name="{escape(tx["passo"])}">
@@ -300,7 +375,7 @@ def main(argv):
     ap.add_argument("--saida", required=True)
     ap.add_argument("--versao", default="0.1.0")
     a = ap.parse_args(argv)
-    if a.destino not in NOME_DESTINO or a.destino == "en":
+    if a.destino not in NOME_DESTINO:
         raise SystemExit(f"destino inválido: {a.destino}")
     os.makedirs(a.saida, exist_ok=True)
     stage, pares, origens = monta(a.destino, a.saida, a.versao)

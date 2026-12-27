@@ -34,6 +34,16 @@ DLL_BUILD = os.path.join(RAIZ, "native", "build", "TranslationCore.dll")
 ARQUIVOS_PAR = ("model.bin", "vocab.src.spm", "vocab.trg.spm", "manifest.json")
 
 
+
+def pares_do_destino(destino):
+    """Pares obrigatórios de cada destino: en não tem par próprio (é o pivô) e pl é só destino (sem pl-en)."""
+    pares = []
+    if destino != "en":
+        pares.append(f"en-{destino}")
+    if destino not in ("en", "pl"):
+        pares.append(f"{destino}-en")
+    return pares
+
 def sha_stream(fh):
     h = hashlib.sha256()
     for bloco in iter(lambda: fh.read(1 << 20), b""):
@@ -124,7 +134,7 @@ def main(argv):
         pares_req = {el.getAttribute("source").replace("/", "\\").split("\\")[-1]
                      for pai in doc.getElementsByTagName("requiredInstallFiles")
                      for el in pai.getElementsByTagName("folder")}
-        if destino and pares_req != {f"en-{destino}", f"{destino}-en"}:
+        if destino and pares_req != set(pares_do_destino(destino)):
             falhas.append(f"FOMOD: pares obrigatórios {sorted(pares_req)} não são os do destino {destino}")
     except Exception as e:
         falhas.append(f"FOMOD não lido pelo parser XML: {e}")
@@ -145,7 +155,7 @@ def main(argv):
     if not any(p == prefixo + "ar-en/" for p in pastas_par):
         falhas.append("par ar-en ausente")
     if destino:
-        for par in (f"en-{destino}", f"{destino}-en"):
+        for par in pares_do_destino(destino):
             if prefixo + par + "/" not in pastas_par:
                 falhas.append(f"par obrigatório do destino ausente: {par}")
             # e tem que estar no bloco de requisitos, com origem e destino iguais no caminho relativo
