@@ -470,6 +470,93 @@ MCMAT_API mcmat_model* mcmat_load(const char* model_path, const char* vocab_src_
   return nullptr;
 }
 
+// Protecao de tokens. O motor nao deve alterar %s, %d, %.1f, %%, $Chave ou {texto}: sao substituidos
+// por marcadores ASCII antes de traduzir e devolvidos depois. Se um marcador sumir, duplicar ou mudar,
+// o texto de origem volta sem traducao (o jogo mostra o ingles, nunca um token quebrado).
+extern "C++" {
+namespace {
+
+// Fim do especificador printf que comeca em in[i] == '%', ou 0 se nao for um.
+size_t printfSpanEnd(const std::string& in, size_t i) {
+  size_t j = i + 1;
+  if(j < in.size() && in[j] == '%')
+    return j + 1;
+  while(j < in.size() && std::strchr("-+ #0", in[j]) && in[j] != '\0')
+    ++j;
+  while(j < in.size() && std::isdigit((unsigned char)in[j]))
+    ++j;
+  if(j < in.size() && in[j] == '.') {
+    ++j;
+    while(j < in.size() && std::isdigit((unsigned char)in[j]))
+      ++j;
+  }
+  if(j < in.size() && std::strchr("sdifuxXc", in[j]) && in[j] != '\0')
+    return j + 1;
+  return 0;
+}
+
+// Fim da chave $Chave que comeca em in[i] == '$', ou 0 se nao houver nome depois do $.
+size_t keySpanEnd(const std::string& in, size_t i) {
+  size_t j = i + 1;
+  if(j >= in.size())
+    return 0;
+  unsigned char c = (unsigned char)in[j];
+  if(!(std::isalpha(c) || c == '_'))
+    return 0;
+  while(j < in.size() && (std::isalnum((unsigned char)in[j]) || in[j] == '_'))
+    ++j;
+  return j;
+}
+
+// Marcador que o motor deve copiar sem mexer. Sem espaco, sem acento, com numero no meio.
+std::string placeholder(size_t n) {
+  return "QZ" + std::to_string(n) + "ZQ";
+}
+
+// Troca cada token por um marcador e guarda o texto original em spans.
+std::string maskTokens(const std::string& in, std::vector<std::string>& spans) {
+  std::string out;
+  out.reserve(in.size());
+  size_t i = 0;
+  while(i < in.size()) {
+    size_t end = 0;
+    if(in[i] == '%')
+      end = printfSpanEnd(in, i);
+    else if(in[i] == '$')
+      end = keySpanEnd(in, i);
+    else if(in[i] == '{') {
+      size_t close = in.find('}', i);
+      if(close != std::string::npos)
+        end = close + 1;
+    }
+    if(end > i) {
+      spans.push_back(in.substr(i, end - i));
+      out += placeholder(spans.size() - 1);
+      i = end;
+    } else {
+      out.push_back(in[i]);
+      ++i;
+    }
+  }
+  return out;
+}
+
+// Devolve os tokens. Falso se algum marcador nao aparecer exatamente uma vez.
+bool unmaskTokens(const std::string& translated, const std::vector<std::string>& spans, std::string& restored) {
+  restored = translated;
+  for(size_t k = 0; k < spans.size(); ++k) {
+    const std::string ph = placeholder(k);
+    size_t pos = restored.find(ph);
+    if(pos == std::string::npos || restored.find(ph, pos + ph.size()) != std::string::npos)
+      return false;
+    restored.replace(pos, ph.size(), spans[k]);
+  }
+  return true;
+}
+
+}  // namespace
+}  // extern "C++"
+
 MCMAT_API int mcmat_translate(mcmat_model* m, const char* const* inputs, int count, char** outputs, char* err,
                               int errlen) {
   if(err && errlen > 0)
@@ -504,9 +591,10 @@ MCMAT_API int mcmat_translate(mcmat_model* m, const char* const* inputs, int cou
     std::vector<int> sourceIndex;
     sources.reserve((size_t)count);
     sourceIndex.reserve((size_t)count);
+    std::vector<std::vector<std::string>> spansOf((size_t)count);
     for(int i = 0; i < count; ++i) {
       if(isValidUtf8(inputs[i])) {
-        sources.emplace_back(inputs[i]);
+        sources.push_back(maskTokens(inputs[i], spansOf[(size_t)i]));
         sourceIndex.push_back(i);
       }
     }
@@ -526,8 +614,14 @@ MCMAT_API int mcmat_translate(mcmat_model* m, const char* const* inputs, int cou
 
     // Allocate everything first so that outputs is only touched on full success.
     std::vector<char*> copies((size_t)count, nullptr);
-    for(size_t k = 0; k < sent; ++k)
-      copies[(size_t)sourceIndex[k]] = dupString(results[k]);
+    for(size_t k = 0; k < sent; ++k) {
+      size_t idx = (size_t)sourceIndex[k];
+      std::string restored;
+      if(unmaskTokens(results[k], spansOf[idx], restored))
+        copies[idx] = dupString(restored);
+      else
+        copies[idx] = dupString(inputs[idx]);  // um token sumiu ou mudou: volta o texto de origem
+    }
     for(int i = 0; i < count; ++i) {
       if(!copies[i] && !isValidUtf8(inputs[i]))
         copies[i] = dupString(inputs[i]);  // passthrough
