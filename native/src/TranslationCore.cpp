@@ -31,6 +31,7 @@
 #include <cstring>
 #include <exception>
 #include <filesystem>
+#include <fstream>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -512,9 +513,124 @@ const TcApi1 kApi1 = {
     &LoadedW,
 };
 
+// ---- API v2: idioma da instalação ----------------------------------------------------------------------------
+// Caminho relativo ao diretório atual do processo (a pasta do jogo, quando o Skyrim carrega a DLL).
+
+const char* const kLangIni = "Data\\SKSE\\Plugins\\TranslationCore\\TranslationCore.ini";
+const char* const kLangLog = "Data\\SKSE\\Plugins\\TranslationCore\\TranslationCore.log";
+
+// Tokens do MAT (MCMAutoTranslator native/src/main.cpp). Comparação exata, depois de tirar espaços.
+const char* const kLangTokens[] = {
+    "PTBR", "RUSSIAN", "JAPANESE", "CHINESE", "ENGLISH", "SPANISH", "KOREAN", "ITALIAN", "GERMAN", "FRENCH",
+    "POLISH", "ARABIC", "URDU", "MARATHI", "CHINESE_TRADITIONAL", "VIETNAMESE", "ICELANDIC", "INDONESIAN",
+    "HINDI", "BENGALI",
+};
+
+std::string TrimWs(const std::string& s) {
+    const char* ws = " \t\r\n";
+    size_t b = s.find_first_not_of(ws);
+    if (b == std::string::npos) return std::string();
+    size_t e = s.find_last_not_of(ws);
+    return s.substr(b, e - b + 1);
+}
+
+// Acrescenta uma linha ao log do núcleo. Falha de escrita é ignorada: o erro já vai para err.
+void AppendLangLog(const std::string& msg) {
+    FILE* f = std::fopen(kLangLog, "ab");
+    if (!f) return;
+    std::fprintf(f, "%s\r\n", msg.c_str());
+    std::fclose(f);
+}
+
+// Lê [General] Language. Devolve 0 e o valor; 1 se o arquivo não abre; 2 se falta a seção, a chave ou o valor.
+int ReadLanguageKey(std::string& value, std::string& why) {
+    std::ifstream in(kLangIni, std::ios::binary);
+    if (!in) {
+        why = std::string("arquivo ausente ou ilegível: ") + kLangIni;
+        return 1;
+    }
+    std::string line, section;
+    bool firstLine = true;
+    bool found = false;
+    while (std::getline(in, line)) {
+        if (firstLine) {  // BOM UTF-8 (o Bloco de Notas grava assim)
+            firstLine = false;
+            if (line.size() >= 3 && static_cast<unsigned char>(line[0]) == 0xEF &&
+                static_cast<unsigned char>(line[1]) == 0xBB && static_cast<unsigned char>(line[2]) == 0xBF) {
+                line.erase(0, 3);
+            }
+        }
+        line = TrimWs(line);
+        if (line.empty() || line[0] == ';' || line[0] == '#') continue;
+        if (line[0] == '[') {
+            size_t close = line.find(']');
+            section = (close == std::string::npos) ? std::string() : TrimWs(line.substr(1, close - 1));
+            continue;
+        }
+        if (section != "General") continue;
+        size_t eq = line.find('=');
+        if (eq == std::string::npos || TrimWs(line.substr(0, eq)) != "Language") continue;
+        value = TrimWs(line.substr(eq + 1));
+        found = true;
+        break;
+    }
+    if (!found || value.empty()) {
+        why = "chave [General] Language ausente ou vazia em TranslationCore.ini";
+        return 2;
+    }
+    return 0;
+}
+
+int InstallLanguageImpl(char* out, int outlen, char* err, int errlen) {
+    if (out && outlen > 0) out[0] = '\0';
+    if (!out || outlen <= 0) { SetErr(err, errlen, "argumento nulo"); return 1; }
+    std::string value, why;
+    int rc = ReadLanguageKey(value, why);
+    if (rc == 0) {
+        bool known = false;
+        for (const char* token : kLangTokens) {
+            if (value == token) { known = true; break; }
+        }
+        if (!known) {
+            why = "código de idioma desconhecido em TranslationCore.ini: " + value;
+            rc = 3;
+        }
+    }
+    if (rc == 0 && value.size() + 1 > static_cast<size_t>(outlen)) {
+        why = "buffer pequeno para o código de idioma";
+        rc = 1;
+    }
+    if (rc != 0) {
+        SetErr(err, errlen, why);
+        AppendLangLog("TranslationCore: " + why);
+        return rc;
+    }
+    std::memcpy(out, value.c_str(), value.size() + 1);
+    return 0;
+}
+
+int InstallLanguageW(char* out, int outlen, char* err, int errlen) {
+    return Guarded(err, errlen, [&] { return InstallLanguageImpl(out, outlen, err, errlen); });
+}
+
+// v2 = v1 (primeiro campo, sem mudança) + InstallLanguage.
+const TcApi2 kApi2 = {
+    {
+        &VersionW,
+        &GetModelW,
+        &ReleaseModelW,
+        &TranslateW,
+        &FreeW,
+        &LoadedCountW,
+        &LoadedW,
+    },
+    &InstallLanguageW,
+};
+
 }  // namespace
 
 extern "C" TC_API const TcApi1* TC_GetApi(int version) {
     if (version == TC_API_VERSION_1) return &kApi1;
+    if (version == TC_API_VERSION_2) return &kApi2.v1;  // o endereço é o mesmo de &kApi2
     return nullptr;
 }

@@ -43,6 +43,15 @@ ORIGENS = {
 }
 NOME_DESTINO = dict(ORIGENS, en="Inglês", pl="Polonês")
 
+# Código de idioma que o pacote grava em TranslationCore.ini ([General] Language=). Tokens do MAT (main.cpp).
+# tr (turco) não tem token no MAT: o pacote não sai para tr até o token existir.
+TOKEN_IDIOMA = {
+    "pt": "PTBR", "ru": "RUSSIAN", "ja": "JAPANESE", "zh": "CHINESE", "en": "ENGLISH",
+    "es": "SPANISH", "ko": "KOREAN", "it": "ITALIAN", "de": "GERMAN", "fr": "FRENCH",
+    "pl": "POLISH", "ar": "ARABIC", "ur": "URDU", "mr": "MARATHI", "zh_hant": "CHINESE_TRADITIONAL",
+    "vi": "VIETNAMESE", "is": "ICELANDIC", "id": "INDONESIAN", "hi": "HINDI", "bn": "BENGALI",
+}
+
 
 def sha256(caminho):
     h = hashlib.sha256()
@@ -52,9 +61,9 @@ def sha256(caminho):
     return h.hexdigest()
 
 
-# Origens sem teste de qualidade: bengali, hindi, indonésio e turco são `tiny` e precisam de teste antes de
-# publicar (docs/ROTEIRO-ONDAS.md). O par X-en continua no núcleo, mas não entra como origem no FOMOD.
-EM_DESENVOLVIMENTO = {"bn", "hi", "id", "tr"}
+# Origens em desenvolvimento: vazio. Decisão do autor (27/12): bn, hi, id e tr ficam no FOMOD.
+# Teste sem nativo em docs/TESTE-QUALIDADE-ORIGENS.md (critério: tokens 100% e chrF ≥ 0,55).
+EM_DESENVOLVIMENTO = set()
 
 
 def origens_para(destino):
@@ -284,6 +293,7 @@ def escreve_fomod(stage, destino, pares_origem, versao):
 \t<moduleName>{escape(tx["modulo"])}</moduleName>
 \t<requiredInstallFiles>
 \t\t<file source="{DEST_BASE}\\TranslationCore.dll" destination="{DEST_BASE}\\TranslationCore.dll"/>
+\t\t<file source="{DEST_BASE}\\TranslationCore.ini" destination="{DEST_BASE}\\TranslationCore.ini"/>
 \t\t<file source="{DEST_BASE}\\LICENSE.txt" destination="{DEST_BASE}\\LICENSE.txt"/>
 \t\t<file source="{DEST_BASE}\\THIRD-PARTY.txt" destination="{DEST_BASE}\\THIRD-PARTY.txt"/>
 \t\t<file source="{DEST_BASE}\\models\\SOURCES.md" destination="{DEST_BASE}\\models\\SOURCES.md"/>
@@ -350,6 +360,9 @@ def monta(destino, saida, versao):
         os.makedirs(os.path.join(stage, "Interface"), exist_ok=True)
         shutil.copyfile(SWF_COMBINADO, os.path.join(stage, "Interface", "fonts_en.swf"))
     escreve_sources(os.path.join(base, "models", "SOURCES.md"), pares)
+    # idioma da instalação: o núcleo lê daqui (API v2, InstallLanguage); CRLF como os outros .ini do jogo
+    with open(os.path.join(base, "TranslationCore.ini"), "w", encoding="utf-8", newline="\r\n") as f:
+        f.write(f"[General]\nLanguage={TOKEN_IDIOMA[destino]}\n")
     escreve_fomod(stage, destino, origens, versao)
     return stage, pares, origens
 
@@ -377,6 +390,8 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.destino not in NOME_DESTINO:
         raise SystemExit(f"destino inválido: {a.destino}")
+    if a.destino not in TOKEN_IDIOMA:
+        raise SystemExit(f"destino sem token de idioma no MAT (TranslationCore.ini): {a.destino}")
     os.makedirs(a.saida, exist_ok=True)
     stage, pares, origens = monta(a.destino, a.saida, a.versao)
     zip_path = os.path.join(a.saida, f"TranslationCore-{a.destino}-{a.versao}.zip")
