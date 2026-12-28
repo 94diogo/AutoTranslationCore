@@ -21,12 +21,27 @@ import nexus_file as nf  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# destino do pacote -> nome do idioma na página ("Auto Translation Core - <nome>")
+# destino do pacote -> nome EXATO do arquivo ativo na página (alguns têm sufixo de versão "0.1.4")
 PAGINA = {
-    "ar": "Arabic", "bn": "Bengali", "de": "German", "es": "Spanish", "fr": "French", "hi": "Hindi",
-    "is": "Icelandic", "it": "Italian", "ja": "Japanese", "ko": "Korean", "mr": "Marathi", "pl": "Polish",
-    "pt": "Portuguese", "ru": "Russian", "ur": "Urdu", "vi": "Vietnamese", "zh": "Chinese Simplified",
-    "zh_hant": "Traditional Chinese", "en": "English",
+    "ar": "Auto Translation Core - Arabic 0.1.4",
+    "bn": "Auto Translation Core - Bengali 0.1.4",
+    "de": "Auto Translation Core - German",
+    "en": "Auto Translation Core - English",
+    "es": "Auto Translation Core - Spanish",
+    "fr": "Auto Translation Core - French",
+    "hi": "Auto Translation Core - Hindi 0.1.4",
+    "is": "Auto Translation Core - Icelandic 0.1.4",
+    "it": "Auto Translation Core - Italian",
+    "ja": "Auto Translation Core - Japanese",
+    "ko": "Auto Translation Core - Korean",
+    "mr": "Auto Translation Core - Marathi 0.1.4",
+    "pl": "Auto Translation Core - Polish",
+    "pt": "Auto Translation Core - Portuguese",
+    "ru": "Auto Translation Core - Russian",
+    "ur": "Auto Translation Core - Urdu 0.1.4",
+    "vi": "Auto Translation Core - Vietnamese 0.1.4",
+    "zh": "Auto Translation Core - Simplified Chinese",
+    "zh_hant": "Auto Translation Core - Traditional Chinese 0.1.4",
 }
 
 
@@ -80,9 +95,8 @@ def main():
 
     plano = []
     erros = []
-    for destino, idioma in PAGINA.items():
+    for destino, nome in PAGINA.items():
         zip_path = os.path.join(up, f"TranslationCore-{destino}-{versao}.zip")
-        nome = f"Auto Translation Core - {idioma}"
         if not os.path.isfile(zip_path):
             erros.append(f"{destino}: zip ausente ({zip_path})")
             continue
