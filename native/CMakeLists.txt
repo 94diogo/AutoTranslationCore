@@ -15,7 +15,7 @@ set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
 set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
 
-project(translation_core VERSION 0.3.0 LANGUAGES C CXX)
+project(translation_core VERSION 0.3.1 LANGUAGES C CXX)
 
 if(NOT MSVC)
   message(FATAL_ERROR "Build para MSVC (x64). Use um Developer Command Prompt.")
